@@ -13,6 +13,8 @@ musicians/index.html       Leadership
 assets/site.css            All styles
 assets/banner.js           Home page banner (auto-advance, arrows, dots, pause)
 assets/logos/jrco/         Designer's original JRCO logo files, unedited
+assets/favicon/            Favicon from the brand guide (32 px, 180 px Apple touch, 512 px)
+favicon.ico                Favicon for browsers that look for it at the site root
 assets/logos/partners/     Partner and funder logo files as supplied, unedited
 assets/excerpts/           Audition excerpt books (Rev 2) from the Artistic Director
 assets/pat-plaid.webp      One repeat of the designer's plaid pattern
