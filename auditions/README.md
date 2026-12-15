@@ -1,0 +1,47 @@
+# Jordan River Chamber Orchestra website
+
+Static site for jordanriverchamberorchestra.org. Jordan River Chamber Orchestra is an artistic organization of the Cultural Arts Society of West Jordan, a 501(c)(3) nonprofit organization.
+
+Plain HTML and CSS with one small script for the home page banner. No build step. Vercel serves the folder as is.
+
+## Structure
+
+```
+index.html                 Home (banner, mission, concert)
+auditions/index.html       Audition process, dates, excerpt downloads
+musicians/index.html       Leadership
+assets/site.css            All styles
+assets/banner.js           Home page banner (auto-advance, arrows, dots, pause)
+assets/logos/jrco/         Designer's original JRCO logo files, unedited
+assets/favicon/            Favicon from the brand guide (32 px, 180 px Apple touch, 512 px)
+favicon.ico                Favicon for browsers that look for it at the site root
+assets/logos/partners/     Partner and funder logo files as supplied, unedited
+assets/excerpts/           Audition excerpt books (Rev 2) from the Artistic Director
+assets/pat-plaid.webp      One repeat of the designer's plaid pattern
+assets/pat-cattails.webp   One repeat of the designer's cattails pattern
+```
+
+## Brand rules
+
+- Brand design by Adrian Marie Photography & Design. Use only the designer's logo files and patterns.
+- Colors: #EAECED, #A1C4E8, #BF9094, #959A7B, #2E4D48, #16241F.
+- Fonts: Minion Pro and Calibri in the brand guide. The site uses Crimson Pro and Carlito from Google Fonts as stand-ins until Minion Pro is licensed for web.
+- Never put "the" before Jordan River Chamber Orchestra or West Jordan Symphony.
+- Footer affiliation wording is fixed: "Jordan River Chamber Orchestra is an artistic organization of the Cultural Arts Society of West Jordan, a 501(c)(3) nonprofit organization."
+- Do not use photos of Trevor McFarland until the upscaled version is approved.
+
+## Still to be announced on the site
+
+- How to submit prescreening MP3s, and guidance on which excerpts to pair
+- Live audition location
+- Concert time
+- Contact email
+- Leadership biographies and headshots
+
+## Working with Claude
+
+See `CLAUDE.md` for the rules Claude follows in this repo, including the branch, preview, approve, merge flow.
+
+## Deploying
+
+Vercel project `jrco-website` (team CASWJ Dev). Once this repository is connected in Vercel, every push to `main` publishes to the live domain and every other branch gets a preview link.
