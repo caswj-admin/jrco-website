@@ -103,3 +103,29 @@ footer.site .affil{margin:0 0 24px;max-width:720px}
 @media(max-width:1179px){.jr-s1art{position:static;transform:none;height:200px;margin:56px auto 0}.jr-s1wrap{padding-top:28px!important;align-items:center;text-align:center}.jr-s1text{align-items:center}}
 @media(max-width:720px){.jr-s1art{height:160px;margin-top:40px}}
 .pat-cattails{height:108px;background:#EAF3F3 url(/assets/pat-cattails.webp) 0 -88px/244px 232px repeat}
+footer.site .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:32px 56px;padding-block:56px 40px}
+footer.site .top img{height:150px}
+footer.site .top .affil{margin:0;max-width:430px;justify-self:center;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.2rem;line-height:1.5;color:var(--fog)}
+footer.site .links{gap:56px}
+footer.site .partners{display:grid;grid-template-columns:2fr 3fr;gap:0;padding-block:36px}
+footer.site .pgroup{padding-inline:24px;gap:20px}
+footer.site .plogos{gap:20px 44px}
+footer.site .plogos img[src*="caswj"]{height:40px}
+footer.site .plogos img[src*="WJS"]{height:50px}
+footer.site .plogos img[src*="west-jordan-city"]{height:46px}
+footer.site .plogos img[src*="ZAP"]{height:40px}
+footer.site .plogos img[src*="UtahDivision"]{height:38px}
+@media(max-width:900px){footer.site .top{grid-template-columns:1fr;justify-items:center;text-align:center}footer.site .links{justify-content:center}footer.site .col{align-items:center}footer.site .partners{grid-template-columns:1fr}footer.site .pgroup{padding-inline:0}footer.site .pgroup.gov{border-left:0;border-top:1px solid var(--riv);padding-top:28px;margin-top:28px}footer.site .bottom{justify-content:center;text-align:center}}
+@media(max-width:1100px){footer.site .partners{grid-template-columns:1fr}footer.site .pgroup{padding-inline:0}footer.site .pgroup.gov{border-left:0;border-top:1px solid var(--riv);padding-top:28px;margin-top:28px}}
+.jr-s1art{left:max(32px,calc((100vw - 1000px) / 2 + 105px))}
+.btn{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.btn:hover,.btn:focus-visible{transform:translateY(-1px)}
+.jr-panel a{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.jr-panel a:hover,.jr-panel a:focus-visible{transform:translateY(-1px)}
+.jr-panel a[style*="background: #EAECED"]:hover,.jr-panel a[style*="background: #EAECED"]:focus-visible{background:#A1C4E8!important;border-color:#A1C4E8!important}
+.jr-panel a[style*="color: #EAECED"]:hover,.jr-panel a[style*="color: #EAECED"]:focus-visible{background:#EAECED!important;color:#16241F!important}
+.jr-panel a[style*="background: #16241F"]:hover,.jr-panel a[style*="background: #16241F"]:focus-visible{background:#2E4D48!important;border-color:#2E4D48!important}
+.jr-panel a[style*="background: transparent"]:hover,.jr-panel a[style*="background: transparent"]:focus-visible{background:#16241F!important;color:#FFFFFF!important}
+#jr-carousel button{transition:background-color .2s ease}
+#jr-carousel button:hover{background-color:rgba(234,236,237,.18)!important}
+@media(prefers-reduced-motion:reduce){.btn,.jr-panel a{transition:none}.btn:hover,.jr-panel a:hover{transform:none}}
