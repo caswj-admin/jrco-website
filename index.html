@@ -12,11 +12,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&amp;family=Crimson+Pro:ital,wght@0,500;0,600;1,400&amp;display=swap">
 <link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
 <a class="logo" href="/" aria-label="Jordan River Chamber Orchestra home"><img src="/assets/logos/jrco/logo_horizontal.svg" alt="Jordan River Chamber Orchestra" width="176" height="60"></a>
-<nav class="main" aria-label="Main"><a href="/musicians/">Musicians</a><a class="btn" href="/auditions/">Auditions</a></nav>
+<button type="button" class="nav-toggle btn alt" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="main" id="site-nav" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#about">About</a><a href="/#concert">Concert</a><a href="/#programs">Programs</a><a href="/musicians/">Musicians</a><a href="#contact">Contact</a><a class="btn alt" href="/donate/">Donate</a><a class="btn" href="/auditions/">Auditions</a></nav>
 </div></header>
 <main>
 <h1 class="vh">Jordan River Chamber Orchestra</h1>
@@ -72,7 +74,7 @@
 </div></div>
 </section>
 <div class="pat pat-cattails" aria-hidden="true"></div>
-<section class="band" aria-labelledby="m"><div class="wrap mission">
+<section class="band" id="about" aria-labelledby="m"><div class="wrap mission">
 <p class="kicker" id="m">Our mission</p>
 <p class="quote">Jordan River Chamber Orchestra performs advanced orchestral music and creates opportunities for musicians and audiences to deepen their appreciation of chamber music through artistic excellence, collaboration, and shared musical experience.</p>
 <p>JRCO complements <a href="https://westjordansymphony.org">West Jordan Symphony</a>, the city’s large community orchestra, with a smaller, audition-based ensemble, and looks forward to collaborating with Sky Island Quartet. JRCO is an artistic organization of the Cultural Arts Society of West Jordan, a <span class="nw">501(c)(3)</span> nonprofit organization.</p>
@@ -103,13 +105,14 @@
 <img src="/assets/logos/jrco/logo_white.svg" alt="Jordan River Chamber Orchestra" width="158" height="170">
 <p class="affil">Jordan River Chamber Orchestra is an artistic organization of the Cultural Arts Society of West Jordan, a <span class="nw">501(c)(3)</span> nonprofit organization.</p>
 <div class="links">
-<div class="col"><h2>Explore</h2><a href="/">Home</a><a href="/auditions/">Auditions</a><a href="/musicians/">Musicians</a></div>
-<div class="col"><h2>Contact</h2><a href="mailto:contact@jordanriverchamberorchestra.org">contact@jordanriverchamberorchestra.org</a><span>West Jordan, Utah</span></div>
+<div class="col"><h2>Explore</h2><a href="/">Home</a><a href="/auditions/">Auditions</a><a href="/musicians/">Musicians</a><a href="/donate/">Donate</a></div>
+<div class="col" id="contact"><h2>Contact</h2><a href="mailto:contact@jordanriverchamberorchestra.org">contact@jordanriverchamberorchestra.org</a><span>West Jordan, Utah</span></div>
 </div>
 </div>
 <div class="partners"><div class="pgroup"><p class="plabel">Presented by</p><div class="plogos"><a href="https://wjarts.org" aria-label="Cultural Arts Society of West Jordan"><img src="/assets/logos/partners/caswj_text_white_transparent_tight.svg" alt="Cultural Arts Society of West Jordan" width="198" height="46"></a><a href="https://westjordansymphony.org" aria-label="West Jordan Symphony"><img src="/assets/logos/partners/WJS_Logo_White.png" alt="West Jordan Symphony" width="136" height="46"></a></div></div><div class="pgroup gov"><p class="plabel">CASWJ is supported by</p><div class="plogos"><a href="https://www.westjordan.utah.gov/" aria-label="West Jordan City"><img src="/assets/logos/partners/west-jordan-city_white.svg" alt="West Jordan City, Utah" width="111" height="46"></a><a href="https://www.saltlakecounty.gov/zap/" aria-label="Salt Lake County Zoo, Arts &amp; Parks"><img src="/assets/logos/partners/ZAPLogoHorizontal_SolidWhite.png" alt="Salt Lake County Zoo, Arts &amp; Parks" width="184" height="46"></a><a href="https://artsandmuseums.utah.gov/" aria-label="Utah Division of Arts &amp; Museums"><img src="/assets/logos/partners/UT_UtahDivisionofArtsMuseums_S_WHT_POS_RGB.svg" alt="Utah Division of Arts &amp; Museums" width="174" height="46"></a></div></div></div>
 <div class="bottom"><span>© 2026 Jordan River Chamber Orchestra</span><span>Brand design by <a href="https://www.adrianmarie.com">Adrian Marie Photography &amp; Design</a></span></div>
 </div></footer>
 <script src="/assets/banner.js" defer></script>
+<script src="/assets/nav.js" defer></script>
 </body>
 </html>
