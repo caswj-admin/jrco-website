@@ -35,7 +35,6 @@ assets/pat-cattails.webp   One repeat of the designer's cattails pattern
 - How to submit prescreening MP3s, and guidance on which excerpts to pair
 - Live audition location
 - Concert time
-- Contact email
 - Leadership biographies and headshots
 
 ## Working with Claude
