@@ -172,3 +172,6 @@ nav.main a.btn{padding:8px 20px;min-height:44px}
 .js nav.main a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line)}
 .js nav.main a.btn{margin-top:12px;justify-content:center}
 }
+
+/* Smooth scrolling to same-page anchors, unless the visitor prefers reduced motion */
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
