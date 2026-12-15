@@ -129,3 +129,22 @@ footer.site .plogos img[src*="UtahDivision"]{height:38px}
 #jr-carousel button{transition:background-color .2s ease}
 #jr-carousel button:hover{background-color:rgba(234,236,237,.18)!important}
 @media(prefers-reduced-motion:reduce){.btn,.jr-panel a{transition:none}.btn:hover,.jr-panel a:hover{transform:none}}
+
+/* Musicians: compact cards with a bio pop-up */
+.people{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.person{flex-direction:column;flex-wrap:nowrap;gap:18px;padding:24px}
+.person .shot{flex:none;width:100%}
+.person .bio{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start}
+.person .bio .btn{margin-top:auto;min-height:44px;padding:8px 20px}
+.person .bio .role{margin-bottom:16px}
+.biodlg{border:0;padding:0;background:#fff;color:var(--cat);width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 48px);border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.biodlg::backdrop{background:rgba(22,36,31,.72)}
+.biodlg-in{position:relative;padding:44px 44px 36px;overflow:auto;max-height:calc(100vh - 48px)}
+.biodlg h2{margin:2px 0 18px;font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,38px);line-height:1.1}
+.biodlg .role{margin:0;color:var(--mute);font-size:16px}
+.biodlg p{margin:0 0 1em}
+.biodlg-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--cat);font-size:32px;line-height:1;cursor:pointer}
+.biodlg-x:hover,.biodlg-x:focus-visible{background:var(--fog)}
+.biodlg .biodlg-close{margin-top:12px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:600px){.biodlg-in{padding:48px 22px 28px}}
