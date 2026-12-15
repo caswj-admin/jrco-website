@@ -35,10 +35,9 @@ assets/pat-cattails.webp   One repeat of the designer's cattails pattern
 
 ## Still to be announced on the site
 
-- How to submit prescreening MP3s, and guidance on which excerpts to pair
-- Live audition location
-- Concert time
-- Leadership biographies and headshots
+- Street address for the live audition location
+- Biographies and headshots for Tamra Baca, Adam Howell and Dillon Workman
+- Newsletter sign-up link, and the closed state for the prescreening form
 
 ## Working with Claude
 
