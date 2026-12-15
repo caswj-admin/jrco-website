@@ -148,3 +148,8 @@ footer.site .plogos img[src*="UtahDivision"]{height:38px}
 .biodlg .biodlg-close{margin-top:12px}
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:600px){.biodlg-in{padding:48px 22px 28px}}
+
+/* Buttons: real <button> elements use the site font; focus ring is visible on light and dark backgrounds */
+.btn,.biodlg-x{font:inherit;cursor:pointer}
+.biodlg-x{font-size:32px}
+:focus-visible{outline:3px solid var(--riv);outline-offset:3px;box-shadow:0 0 0 3px #EAECED}
