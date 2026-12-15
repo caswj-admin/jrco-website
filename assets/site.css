@@ -153,3 +153,11 @@ body:has(dialog[open]){overflow:hidden}
 .btn,.biodlg-x{font:inherit;cursor:pointer}
 .biodlg-x{font-size:32px}
 :focus-visible{outline:3px solid var(--riv);outline-offset:3px;box-shadow:0 0 0 3px #EAECED}
+
+/* Pressed state (mouse down or Space/Enter held) */
+.btn:active{background:var(--cat);color:#fff;transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.4);transition-duration:.05s}
+.btn.alt:active{background:var(--riv);color:#fff;border-color:var(--riv);transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
+.jr-panel a:active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
+#jr-carousel button:active{background-color:rgba(234,236,237,.32)!important}
+.biodlg-x:active{background:var(--line)}
+@media(prefers-reduced-motion:reduce){.btn:active,.btn.alt:active,.jr-panel a:active{transform:none}}
