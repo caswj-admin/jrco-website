@@ -175,3 +175,11 @@ nav.main a.btn{padding:8px 20px;min-height:44px}
 
 /* Smooth scrolling to same-page anchors, unless the visitor prefers reduced motion */
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* Header stays at the top: hides on scroll down, returns on scroll up */
+header.site{position:sticky;top:0;z-index:50;transition:transform .25s ease,box-shadow .25s ease}
+header.site.is-hidden{transform:translateY(-100%)}
+header.site.is-stuck{box-shadow:0 2px 12px rgba(22,36,31,.15)}
+html{scroll-padding-top:96px}
+@media(prefers-reduced-motion:reduce){header.site{transition:none}}
+@media(max-width:1080px){.js nav.main.open{max-height:calc(100vh - 110px);overflow-y:auto}}
