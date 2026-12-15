@@ -183,3 +183,6 @@ header.site.is-stuck{box-shadow:0 2px 12px rgba(22,36,31,.15)}
 html{scroll-padding-top:96px}
 @media(prefers-reduced-motion:reduce){header.site{transition:none}}
 @media(max-width:1080px){.js nav.main.open{max-height:calc(100vh - 110px);overflow-y:auto}}
+
+/* Zeffy donation form: fill the card instead of Zeffy's default 600px column */
+#give div[style*="max-width"]{max-width:none!important;width:100%!important}
