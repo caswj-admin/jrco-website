@@ -161,3 +161,14 @@ body:has(dialog[open]){overflow:hidden}
 #jr-carousel button:active{background-color:rgba(234,236,237,.32)!important}
 .biodlg-x:active{background:var(--line)}
 @media(prefers-reduced-motion:reduce){.btn:active,.btn.alt:active,.jr-panel a:active{transform:none}}
+
+/* Menu: full list on wide screens, collapsible on narrow ones */
+.nav-toggle{display:none}
+nav.main a.btn{padding:8px 20px;min-height:44px}
+@media(max-width:1080px){
+.js .nav-toggle{display:inline-flex;min-height:44px;padding:8px 20px}
+.js nav.main{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding-bottom:10px}
+.js nav.main.open{display:flex}
+.js nav.main a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line)}
+.js nav.main a.btn{margin-top:12px;justify-content:center}
+}

@@ -9,9 +9,12 @@ Plain HTML and CSS with one small script for the home page banner. No build step
 ```
 index.html                 Home (banner, mission, concert)
 auditions/index.html       Audition process, dates, excerpt downloads
-musicians/index.html       Leadership
+musicians/index.html       Leadership, with bios in a pop-up
+donate/index.html          Donation page (Zeffy form to be embedded)
 assets/site.css            All styles
 assets/banner.js           Home page banner (auto-advance, arrows, dots, pause)
+assets/nav.js              Menu button on narrow screens
+assets/bio-dialog.js       Opens and closes the bio pop-ups
 assets/logos/jrco/         Designer's original JRCO logo files, unedited
 assets/favicon/            Favicon from the brand guide (32 px, 180 px Apple touch, 512 px)
 favicon.ico                Favicon for browsers that look for it at the site root
