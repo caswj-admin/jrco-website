@@ -15,6 +15,7 @@ assets/site.css            All styles
 assets/banner.js           Home page banner (auto-advance, arrows, dots, pause)
 assets/nav.js              Menu button on narrow screens
 assets/bio-dialog.js       Opens and closes the bio pop-ups
+assets/headshots/         Headshots for the Musicians page (Jason Dexter, Tamra Baca, Adam Howell, Trevor McFarland)
 assets/logos/jrco/         Designer's original JRCO logo files, unedited
 assets/favicon/            Favicon from the brand guide (32 px, 180 px Apple touch, 512 px)
 favicon.ico                Favicon for browsers that look for it at the site root
@@ -31,12 +32,12 @@ assets/pat-cattails.webp   One repeat of the designer's cattails pattern
 - Fonts: Minion Pro and Calibri in the brand guide. The site uses Crimson Pro and Carlito from Google Fonts as stand-ins until Minion Pro is licensed for web.
 - Never put "the" before Jordan River Chamber Orchestra or West Jordan Symphony.
 - Footer affiliation wording is fixed: "Jordan River Chamber Orchestra is an artistic organization of the Cultural Arts Society of West Jordan, a 501(c)(3) nonprofit organization."
-- Do not use photos of Trevor McFarland until the upscaled version is approved.
+- Trevor McFarland’s approved headshot is assets/headshots/trevor-mcfarland.webp. Use only that file; do not swap in other photos of him without approval.
 
 ## Still to be announced on the site
 
 - Street address for the live audition location
-- Biographies and headshots for Tamra Baca, Adam Howell and Dillon Workman
+- Biographies for Tamra Baca, Adam Howell and Dillon Workman, and a headshot for Dillon Workman
 - Newsletter sign-up link, and the closed state for the prescreening form
 
 ## Working with Claude
