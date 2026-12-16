@@ -23,7 +23,7 @@ Owner and approver: Dillon Workman, Executive Director, Cultural Arts Society of
 - Footer logos: "Presented by" holds CASWJ and West Jordan Symphony. "CASWJ is supported by" holds West Jordan City, Salt Lake County Zoo, Arts & Parks, and Utah Division of Arts & Museums.
 - Footer credit stays: "Brand design by Adrian Marie Photography & Design."
 - Do not invent names, dates, times, places, prices or bios. Anything not supplied shows as "To be announced" (class `tbd`).
-- Do not use photos of Trevor McFarland until Dillon supplies the approved, upscaled image.
+- Trevor McFarland’s approved headshot is `assets/headshots/trevor-mcfarland.webp`, on the Musicians page. Use only that file. Do not swap in other photos of him without Dillon’s approval.
 - Dates, the program and "Paid positions" are public claims. Flag them for Dillon's review when they change.
 
 ## Brand rules
