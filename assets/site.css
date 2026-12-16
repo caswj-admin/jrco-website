@@ -186,3 +186,7 @@ html{scroll-padding-top:96px}
 
 /* Zeffy donation form: fill the card instead of Zeffy's default 600px column */
 #give div[style*="max-width"]{max-width:none!important;width:100%!important}
+/* Headshots: keep faces in frame when a tall photo is cropped to the card */
+.person .shot img{object-position:50% 18%}
+.person .shot{position:relative;overflow:hidden}
+.person .shot img{position:absolute;inset:0;width:100%;height:100%}
