@@ -11,6 +11,7 @@ index.html                 Home (banner, mission, concert)
 auditions/index.html       Audition process, dates, excerpt downloads
 musicians/index.html       Leadership, with bios in a pop-up
 donate/index.html          Donation page (Zeffy form to be embedded)
+sponsors/index.html        Inaugural sponsors (more than $1,000 contributed in 2027)
 assets/site.css            All styles
 assets/banner.js           Home page banner (auto-advance, arrows, dots, pause)
 assets/nav.js              Menu button on narrow screens
