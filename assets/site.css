@@ -202,3 +202,11 @@ html{scroll-padding-top:96px}
 .rivband .btn.light{background:var(--fog);color:var(--cat)}
 .rivband .btn.light:hover{background:#fff}
 .rivband :focus-visible{outline-color:#EAECED;box-shadow:none}
+/* MOCKUP BRANCH ONLY */
+.mock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:24px;align-items:start}
+.mock-tag{font-weight:700;color:#7E5257}
+.mock-form{border:2px dashed var(--riv);border-radius:12px;padding:24px;background:var(--fog);text-align:center}
+.mock-amts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.mock-amts span{border:1px solid var(--riv);border-radius:6px;padding:8px 14px;background:#fff;font-weight:700}
+.mock-field{border:1px solid var(--line);background:#fff;border-radius:6px;padding:12px;text-align:left;font-weight:700}
+.mock-go{margin-top:12px;border-radius:6px;padding:12px;background:var(--sage);font-weight:700}
