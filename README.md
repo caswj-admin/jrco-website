@@ -14,6 +14,7 @@ donate/index.html          Donation page (Zeffy form to be embedded)
 sponsors/index.html        Sponsorship options and the inaugural sponsor roll (more than $1,000 in 2027)
 sponsors/inaugural/index.html     Inaugural Sponsorship page with its Zeffy form
 sponsors/season/index.html        Season Sponsorship page with its Zeffy form
+sponsors/chair/index.html         Chair Sponsorship page with its Zeffy shop
 sponsors/concert/index.html       Concert Title Sponsorship page with its Zeffy form
 assets/site.css            All styles
 assets/banner.js           Home page banner (auto-advance, arrows, dots, pause)
