@@ -210,3 +210,5 @@ html{scroll-padding-top:96px}
 .mock-amts span{border:1px solid var(--riv);border-radius:6px;padding:8px 14px;background:#fff;font-weight:700}
 .mock-field{border:1px solid var(--line);background:#fff;border-radius:6px;padding:12px;text-align:left;font-weight:700}
 .mock-go{margin-top:12px;border-radius:6px;padding:12px;background:var(--sage);font-weight:700}
+.mock-shot{overflow:hidden;aspect-ratio:541/268;border-radius:12px}
+.mock-shot img{width:167.6%;max-width:none;margin:-23.8% 0 0 -33.1%}
