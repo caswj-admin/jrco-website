@@ -12,6 +12,9 @@ auditions/index.html       Audition process, dates, excerpt downloads
 musicians/index.html       Leadership, with bios in a pop-up
 donate/index.html          Donation page (Zeffy form to be embedded)
 sponsors/index.html        Sponsorship options and the inaugural sponsor roll (more than $1,000 in 2027)
+sponsors/inaugural/index.html     Inaugural Sponsorship page with its Zeffy form
+sponsors/season/index.html        Season Sponsorship page with its Zeffy form
+sponsors/concert/index.html       Concert Title Sponsorship page with its Zeffy form
 assets/site.css            All styles
 assets/banner.js           Home page banner (auto-advance, arrows, dots, pause)
 assets/nav.js              Menu button on narrow screens
