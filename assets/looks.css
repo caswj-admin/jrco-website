@@ -22,8 +22,6 @@ main{background:#fff}
 [data-look] main .card.white:not(.opp){--g:#fff;--t:var(--cat);--h:var(--riv);--b:var(--cat);--bt:#fff}
 
 /* ---------- A: Color blocks. Each sponsorship owns a color, on its panel and its page. ---------- */
-[data-look=a] main #opportunities{padding-bottom:0}
-[data-look=a] main #opportunities .opps{gap:0;margin:32px calc(50% - 50vw) 0;grid-template-columns:repeat(4,1fr)}
 [data-look=a] main .opp{padding:clamp(28px,3vw,48px);min-height:340px;--t:var(--cat);--h:var(--cat)}
 [data-look=a] main .opp:nth-child(1){--g:var(--sage)}
 [data-look=a] main .opp:nth-child(2){--g:var(--rose)}
@@ -63,6 +61,12 @@ main{background:#fff}
 
 /* Fewer bands: color only in the header and the four panels; the rest is one continuous white page */
 [data-look=a] main [aria-labelledby=t]{--g:var(--sky);--h:var(--cat)}
-[data-look=a] main :is(#opportunities,[aria-labelledby=w],[aria-labelledby=j]){padding-top:0}
+[data-look=a] main :is([aria-labelledby=w],[aria-labelledby=j]){padding-top:0}
 [data-look=a] main .btn.light{background:var(--b);color:var(--bt)}
 [data-look=a] main .btn.light:hover{background:var(--riv);color:#fff}
+
+/* Ways to sponsor: heading, panels and plaid share one green ground and one set of edges */
+[data-look=a] main #opportunities{--g:var(--riv);--t:#fff;--h:#fff;padding-bottom:clamp(40px,5vw,72px)}
+[data-look=a] main #opportunities .opps{gap:0;margin-top:32px;grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){[data-look=a] main #opportunities .opps{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){[data-look=a] main #opportunities .opps{grid-template-columns:1fr}}

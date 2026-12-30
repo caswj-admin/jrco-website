@@ -7,7 +7,7 @@ if(!ok(look))look="a";
 var root=document.documentElement;
 root.dataset.look=look;
 root.dataset.page=location.pathname.replace(/index\.html$/,"").split("/").filter(Boolean).pop()||"home";
-var PAGES=/^\/(sponsors|donate)\//;
+var PAGES=/^\/sponsors\//;
 document.addEventListener("DOMContentLoaded",function(){
   document.querySelectorAll("a[href]").forEach(function(a){
     var h=a.getAttribute("href");
