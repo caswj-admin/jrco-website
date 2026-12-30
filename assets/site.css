@@ -224,4 +224,7 @@ header.site{background:#fff}
 :root{--sky-soft:#D5E4F5;--rose-soft:#EBD9DB;--sage-soft:#D3D7C5}
 .fog,.card{background:var(--sky-soft)}
 .card.white{background:#fff}
-#support{background:var(--rose-soft)}
+#support{background:var(--sage-soft)}
+/* Designer's tileable patterns, small enough to show several repeats */
+.pat{height:72px;background:var(--riv) url(/assets/patterns/plaid.svg) 0 12px/144px auto repeat}
+.pat-cattails{height:108px;background:var(--fog) url(/assets/patterns/cattails.svg) 0 -54px/440px auto repeat}

@@ -1,0 +1,107 @@
+/* Sponsors section: the main page and its four sponsorship pages.
+   Each ground sets: --g background, --t text, --h headings, --b button fill, --bt button text. */
+main{background:#fff}
+
+/* Shared: everything on a ground takes its colors from that ground */
+[data-page] :is(main .band,main .opp,main .card.white){background:var(--g);color:var(--t);--line:color-mix(in srgb,currentColor 28%,transparent)}
+[data-page] main :is(h1,h2,h3,.kicker){color:var(--h)}
+[data-page] main :is(.muted,a:not(.btn)){color:inherit}
+[data-page] main .btn{background:var(--b);color:var(--bt);border:1.5px solid var(--b)}
+[data-page] main .btn.alt{background:transparent;color:var(--t);border-color:currentColor}
+[data-page] main .btn:hover{background:var(--t);color:var(--g);border-color:var(--t)}
+[data-page] main .opp{border:0}
+[data-page] main :focus-visible{outline-color:var(--t);box-shadow:none}
+
+/* Grounds */
+[data-page] main{--g:#fff;--t:var(--cat);--h:var(--riv);--b:var(--cat);--bt:#fff}
+[data-page] main .card.white:not(.opp){--g:#fff;--t:var(--cat);--h:var(--riv);--b:var(--cat);--bt:#fff}
+
+/* ---------- A: Color blocks. Each sponsorship owns a color, on its panel and its page. ---------- */
+[data-page] main .opp{padding:32px 24px;min-height:340px;--t:var(--cat);--h:var(--cat)}
+[data-page] main .opp:nth-child(1){--g:var(--sage)}
+[data-page] main .opp:nth-child(2){--g:var(--rose)}
+[data-page] main .opp:nth-child(3){--g:var(--cat);--t:var(--fog);--h:#fff}
+[data-page] main .opp:nth-child(4){--g:var(--sky)}
+@media(max-width:1000px){[data-page] main #opportunities .opps{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){[data-page] main #opportunities .opps{grid-template-columns:1fr}[data-page] main .opp{min-height:0}[data-page] main .opp .btn{margin-top:12px}}
+/* A subpages: page color on the hero and behind the form */
+[data-page][data-page=inaugural] main{--own:var(--riv)}
+[data-page][data-page=season] main{--own:var(--sage)}
+[data-page][data-page=concert] main{--own:var(--rose)}
+[data-page][data-page=chair] main{--own:var(--cat)}
+[data-page]:is([data-page=inaugural],[data-page=season],[data-page=concert],[data-page=chair]) main [aria-labelledby=t]{--g:var(--own)}
+[data-page]:is([data-page=inaugural],[data-page=chair]) main [aria-labelledby=t]{--t:var(--fog);--h:#fff}
+
+/* ---------- Designer's tileable patterns (assets/patterns, unedited). Two patterns never touch. ---------- */
+/* Plaid sits below the color blocks: under the four panels on the main page, above the footer elsewhere */
+[data-page] main{display:flex;flex-direction:column}
+[data-page] main>*{flex:none;width:100%}
+[data-page] main .pat{order:1;height:72px;background:var(--riv) url(/assets/patterns/plaid.svg) 0 12px/144px auto repeat}
+[data-page] main :is([aria-labelledby=c],[aria-labelledby=w],[aria-labelledby=j]){order:2}
+/* Violin pattern on the right of the header, wide screens only, never under text */
+@media(min-width:1000px){
+[data-page][data-page=sponsors] main [aria-labelledby=t]{position:relative}
+[data-page][data-page=sponsors] main [aria-labelledby=t] .wrap>*{max-width:min(620px,54vw)}
+[data-page][data-page=sponsors] main [aria-labelledby=t]::after{content:"";position:absolute;inset:0 0 0 62%;background:url(/assets/patterns/iconpattern.svg) 0 0/420px auto repeat}
+}
+
+/* No grey: white wherever the brand's light grey was used as a fill */
+[data-page] header.site{background:#fff}
+[data-page] main{--fog:#fff}
+
+/* Fewer bands: color only in the header and the four panels; the rest is one continuous white page */
+[data-page] main [aria-labelledby=t]{--g:var(--sky);--h:var(--cat)}
+[data-page] main :is([aria-labelledby=w],[aria-labelledby=j]){padding-top:0}
+[data-page] main .btn.light{background:var(--b);color:var(--bt)}
+[data-page] main .btn.light:hover{background:var(--riv);color:#fff}
+
+/* Ways to sponsor: heading, panels and plaid share one green ground and one set of edges */
+[data-page] main #opportunities{--g:var(--riv);--t:#fff;--h:#fff;padding-bottom:clamp(40px,5vw,72px)}
+[data-page] main #opportunities .opps{gap:0;margin-top:32px;grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){[data-page] main #opportunities .opps{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){[data-page] main #opportunities .opps{grid-template-columns:1fr}}
+[data-page] main .opp .btn{padding-inline:18px}
+
+/* ---------- Ways to sponsor: calmer options. White ground, no plaid nearby, one quiet link each. ---------- */
+[data-page][data-page=sponsors] main .pat{order:3}
+[data-page] main #opportunities{--g:#fff;--t:var(--cat);--h:var(--riv);padding-bottom:clamp(48px,7vw,96px)}
+[data-page] main [aria-labelledby=c]{padding-top:0}
+[data-page] main .opp{--own:var(--g);min-height:0}
+[data-page] main .opp p{margin:0}
+[data-page] main .opp .btn{min-height:44px;margin:0;padding:0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+[data-page] main .opp .btn:hover{background:none;color:inherit;text-decoration-thickness:3px;box-shadow:none}
+/* 1: the color holds only the title; the words sit below on white */
+[data-page] main #opportunities .opps{gap:32px 24px}
+[data-page] main .opp.opp{background:#fff;color:var(--cat);padding:0}
+[data-page] main .opp h3{width:100%;min-height:168px;padding:20px;display:flex;align-items:flex-end;background:var(--own);font-size:1.6rem}
+[data-page] main .opp .muted{margin:16px 0 4px;font-weight:700}
+[data-page] main .opp .btn{margin-top:auto}
+/* ---------- Sponsorship subpages: title and form together on the page's color, details in columns on white ---------- */
+.spon-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:40px clamp(40px,6vw,88px);align-items:center}
+.spon-copy h1{font-size:clamp(2.4rem,4.6vw,3.8rem)}
+.spon-copy p:not(.kicker,.lead){max-width:560px}
+[data-page] main .zf{padding:24px}
+[data-page] main .zf>.muted{margin:12px 0 0}
+[data-page] main .zf-scroll{max-height:min(520px,70vh)}
+[data-page] main dl.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin:24px 0 clamp(48px,6vw,80px)}
+[data-page] main dl.terms dt{border:0;padding:0;font:600 1.35rem/1.2 var(--serif);color:var(--riv);margin-bottom:8px}
+[data-page] main dl.terms dd{margin:0}
+.made{list-style:none;margin:16px 0 32px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 40px}
+@media(max-width:900px){.spon-top{grid-template-columns:minmax(0,1fr)}[data-page] main dl.terms{grid-template-columns:minmax(0,1fr)}.made{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.made{grid-template-columns:minmax(0,1fr)}[data-page] main .zf{padding:16px}}
+
+/* Inaugural sponsors on river green, so the page keeps some weight now that Ways to sponsor is on white */
+[data-page] main [aria-labelledby=s]{--g:var(--riv);--t:#fff;--h:#fff;--b:var(--sky);--bt:var(--cat)}
+
+/* ---------- Section breaks: soft brand colors, and a rule in the page's color above each column ---------- */
+[data-page] main{--soft:var(--sky-soft);--rule:var(--riv)}
+[data-page][data-page=season] main{--soft:var(--sage-soft);--rule:var(--sage)}
+[data-page][data-page=concert] main{--soft:var(--rose-soft);--rule:var(--rose)}
+[data-page] main [aria-labelledby=m]{--g:var(--soft)}
+[data-page] main dl.terms{margin-bottom:0}
+[data-page] main dl.terms>div,[data-page] main [aria-labelledby=w] .opps>div{border-top:3px solid var(--rule);padding-top:16px}
+.made li{font-weight:700}
+.made+p{margin-bottom:0}
+[data-page] main [aria-labelledby=c]{--g:var(--sage-soft);padding-top:clamp(48px,7vw,96px)}
+[data-page] main [aria-labelledby=w]{padding-top:clamp(48px,7vw,96px)}
+[data-page] main [aria-labelledby=j]{--g:var(--riv);--t:#fff;--h:#fff;--b:var(--sky);--bt:var(--cat);padding-top:clamp(48px,7vw,96px)}
