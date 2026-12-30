@@ -36,17 +36,12 @@ main{background:#fff}
 [data-look=a][data-page=chair] main{--own:var(--cat)}
 [data-look=a]:is([data-page=inaugural],[data-page=season],[data-page=concert],[data-page=chair]) main [aria-labelledby=t]{--g:var(--own)}
 [data-look=a]:is([data-page=inaugural],[data-page=chair]) main [aria-labelledby=t]{--t:var(--fog);--h:#fff}
-[data-look=a] main .band:has(.zf){isolation:isolate;overflow:clip}
-[data-look=a] main .zf{position:relative}
-[data-look=a] main .zf::before{content:"";position:absolute;z-index:-1;background:var(--own);inset:-600px -100vw -3000px -20px}
-@media(min-width:861px){[data-look=a] main .cols:has(.zf){gap:80px}[data-look=a] main .zf::before{left:-40px}}
-@media(max-width:860px){[data-look=a] main .cols:has(.zf){flex-direction:column;gap:72px}[data-look=a] main .cols:has(.zf)>*{flex:none;width:100%}[data-look=a] main .zf::before{left:-100vw;top:-36px}}
 
 /* ---------- Designer's tileable patterns (assets/patterns, unedited). Two patterns never touch. ---------- */
 /* Plaid sits below the color blocks: under the four panels on the main page, above the footer elsewhere */
 [data-look=a] main{display:flex;flex-direction:column}
 [data-look=a] main>*{flex:none;width:100%}
-[data-look=a] main .pat{order:1;height:56px;background:var(--riv) url(/assets/patterns/plaid.svg) 0 28px/336px auto repeat}
+[data-look=a] main .pat{order:1;height:72px;background:var(--riv) url(/assets/patterns/plaid.svg) 0 12px/144px auto repeat}
 [data-look=a] main :is([aria-labelledby=c],[aria-labelledby=w],[aria-labelledby=j]){order:2}
 /* Violin pattern on the right of the header, wide screens only, never under text */
 @media(min-width:1000px){
@@ -71,3 +66,54 @@ main{background:#fff}
 @media(max-width:1000px){[data-look=a] main #opportunities .opps{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){[data-look=a] main #opportunities .opps{grid-template-columns:1fr}}
 [data-look=a] main .opp .btn{padding-inline:18px}
+
+/* ---------- Ways to sponsor: calmer options. White ground, no plaid nearby, one quiet link each. ---------- */
+[data-look=a]:not([data-ways=live])[data-page=sponsors] main .pat{order:3}
+[data-look=a]:not([data-ways=live]) main #opportunities{--g:#fff;--t:var(--cat);--h:var(--riv);padding-bottom:clamp(48px,7vw,96px)}
+[data-look=a]:not([data-ways=live]) main [aria-labelledby=c]{padding-top:0}
+[data-look=a]:not([data-ways=live]) main .opp{--own:var(--g);min-height:0}
+[data-look=a]:not([data-ways=live]) main .opp p{margin:0}
+[data-look=a]:not([data-ways=live]) main .opp .btn{min-height:44px;margin:0;padding:0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+[data-look=a]:not([data-ways=live]) main .opp .btn:hover{background:none;color:inherit;text-decoration-thickness:3px;box-shadow:none}
+/* 1: the color holds only the title; the words sit below on white */
+[data-look=a][data-ways=tops] main #opportunities .opps{gap:32px 24px}
+[data-look=a][data-ways=tops] main .opp{background:#fff;color:var(--cat);padding:0}
+[data-look=a][data-ways=tops] main .opp h3{width:100%;min-height:168px;padding:20px;display:flex;align-items:flex-end;background:var(--own);font-size:1.6rem}
+[data-look=a][data-ways=tops] main .opp .muted{margin:16px 0 4px;font-weight:700}
+[data-look=a][data-ways=tops] main .opp .btn{margin-top:auto}
+/* 2: one line each, with a block of its color */
+[data-look=a][data-ways=rows] main #opportunities .opps{grid-template-columns:1fr;gap:12px}
+[data-look=a][data-ways=rows] main .opp{display:grid;grid-template-columns:120px 1fr 1.4fr 180px;column-gap:32px;align-items:center;padding:0;min-height:112px;background:#fff;color:var(--cat)}
+[data-look=a][data-ways=rows] main .opp::before{content:"";grid-column:1;grid-row:1/3;align-self:stretch;background:var(--own)}
+[data-look=a][data-ways=rows] main .opp h3{grid-column:2;grid-row:1;align-self:end;color:var(--riv)}
+[data-look=a][data-ways=rows] main .opp .muted{grid-column:2;grid-row:2;align-self:start}
+[data-look=a][data-ways=rows] main .opp p:not(.muted){grid-column:3;grid-row:1/3}
+[data-look=a][data-ways=rows] main .opp .btn{grid-column:4;grid-row:1/3}
+@media(max-width:900px){
+[data-look=a][data-ways=rows] main #opportunities .opps{gap:28px}
+[data-look=a][data-ways=rows] main .opp{grid-template-columns:56px 1fr;column-gap:20px}
+[data-look=a][data-ways=rows] main .opp::before{grid-row:1/5}
+[data-look=a][data-ways=rows] main .opp p:not(.muted){grid-column:2;grid-row:3;margin-top:8px}
+[data-look=a][data-ways=rows] main .opp .btn{grid-column:2;grid-row:4}
+}
+/* 3: four large fields of color with only a title, a term and a link */
+[data-look=a][data-ways=tiles] main #opportunities .opps{grid-template-columns:1fr 1fr;gap:16px}
+[data-look=a][data-ways=tiles] main .opp{min-height:240px;padding:32px}
+[data-look=a][data-ways=tiles] main .opp h3{font-size:clamp(1.7rem,2.6vw,2.2rem);font-weight:500;margin-bottom:6px}
+[data-look=a][data-ways=tiles] main .opp p:not(.muted){display:none}
+[data-look=a][data-ways=tiles] main .opp .btn{margin-top:auto}
+@media(max-width:700px){[data-look=a][data-ways=tiles] main #opportunities .opps{grid-template-columns:1fr}[data-look=a][data-ways=tiles] main .opp{min-height:180px;padding:24px}}
+
+/* ---------- Sponsorship subpages: title and form together on the page's color, details in columns on white ---------- */
+.spon-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:40px clamp(40px,6vw,88px);align-items:center}
+.spon-copy h1{font-size:clamp(2.4rem,4.6vw,3.8rem)}
+.spon-copy p:not(.kicker,.lead){max-width:560px}
+[data-look=a] main .zf{padding:24px}
+[data-look=a] main .zf>.muted{margin:12px 0 0}
+[data-look=a] main .zf-scroll{max-height:min(520px,70vh)}
+[data-look=a] main dl.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin:24px 0 clamp(48px,6vw,80px)}
+[data-look=a] main dl.terms dt{border:0;padding:0;font:600 1.35rem/1.2 var(--serif);color:var(--riv);margin-bottom:8px}
+[data-look=a] main dl.terms dd{margin:0}
+.made{list-style:none;margin:16px 0 32px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 40px}
+@media(max-width:900px){.spon-top{grid-template-columns:minmax(0,1fr)}[data-look=a] main dl.terms{grid-template-columns:minmax(0,1fr)}.made{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.made{grid-template-columns:minmax(0,1fr)}[data-look=a] main .zf{padding:16px}}
