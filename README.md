@@ -20,6 +20,7 @@ middleware.js              Password page in front of /sponsors/ while it is bein
 assets/sponsors.css        Extra styles for the Sponsors section
 assets/patterns/           Designer's tileable patterns (SVG), unedited
 assets/site.css            All styles
+assets/buttons.js          Violin string that plays when you point at a button or menu link
 assets/banner.js           Home page banner (auto-advance, arrows, dots, pause)
 assets/nav.js              Menu button on narrow screens
 assets/bio-dialog.js       Opens and closes the bio pop-ups
@@ -41,6 +42,18 @@ assets/pat-cattails.webp   One repeat of the designer's cattails pattern
 - Never put "the" before Jordan River Chamber Orchestra or West Jordan Symphony.
 - Footer affiliation wording is fixed: "Jordan River Chamber Orchestra is an artistic organization of the Cultural Arts Society of West Jordan, a 501(c)(3) nonprofit organization."
 - Trevor McFarland’s approved headshot is assets/headshots/trevor-mcfarland.webp. Use only that file; do not swap in other photos of him without approval.
+
+## Buttons and borders
+
+One system, at the end of `assets/site.css`. Never style a button by hand on a page.
+
+- **Primary:** `class="btn"`. The main action, once per section.
+- **Secondary:** `class="btn alt"`. Frosted glass, for the action beside it.
+- **Quiet link:** `class="quiet"`. A text link that stands on its own under a card.
+- **Background:** the section decides the button colors. White needs nothing. Add `on-color` for sky, sage, rose or a soft tint, and `on-dark` for river green or near black. `fog`, `skyband`, `card` and `rivband` already do this.
+- **Hover:** the fill changes and the string plays. The button never moves. Menu links use the same string, and the current page keeps it in rose. `assets/buttons.js` must be on every page.
+- **Corners:** 4px on buttons, form fields and pop-ups. Cards and photos are square.
+- **Lines:** 1px `var(--line)` for dividers and for white cards on white. 3px for the rule above a column. No border on a card that sits on color.
 
 ## Still to be announced on the site
 

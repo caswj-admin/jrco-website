@@ -31,6 +31,7 @@ Owner and approver: Dillon Workman, Executive Director, Cultural Arts Society of
 - Use only the designer's files in `assets/logos/jrco/`, unedited. Do not redraw, optimize or recolor them.
 - Use only the designer's approved patterns (plaid, cattails, diamonds, icon pattern, willows). The site currently uses plaid and cattails.
 - Colors: #EAECED, #A1C4E8, #BF9094, #959A7B, #2E4D48, #16241F.
+- Buttons and borders come from the shared system in `assets/site.css`. Follow "Buttons and borders" in `README.md`; no one-off button styles.
 - Fonts: Crimson Pro and Carlito stand in for Minion Pro and Calibri.
 
 ## Where things repeat (update every copy)
