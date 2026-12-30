@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Button options | Jordan River Chamber Orchestra</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&amp;family=Crimson+Pro:ital,wght@0,500;0,600;1,400&amp;display=swap">
+<style>
+/* MOCKUP ONLY: four button systems for review. */
+:root{--sky:#A1C4E8;--rose:#BF9094;--sage:#959A7B;--riv:#2E4D48;--cat:#16241F;--sky-soft:#D5E4F5;--sage-soft:#D3D7C5;--serif:'Minion Pro','Crimson Pro',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--cat);font:18px/1.6 Calibri,Carlito,sans-serif}
+.wrap{max-width:1200px;margin:auto;padding-inline:max(16px,4vw)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;color:var(--riv)}
+h1{font-size:clamp(2.2rem,5vw,3.4rem)}h2{font-size:clamp(1.9rem,3.6vw,2.6rem)}h3{font-size:1.3rem;font-weight:600;margin:40px 0 14px}
+p{max-width:680px;margin:12px 0 0}
+header{padding-block:56px 40px}
+section{padding-block:56px 72px;border-top:3px solid var(--riv)}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.g{padding:24px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.g .row{gap:10px;flex-direction:column;align-items:flex-start}
+.g.w{box-shadow:inset 0 0 0 1px rgba(22,36,31,.16)}
+.states{display:grid;grid-template-columns:1fr 1fr 1fr}
+.states>div{padding:24px;display:grid;grid-template-columns:auto auto;gap:14px 16px;justify-content:start;align-items:center}
+.states small{grid-column:1/-1;font-size:16px}
+.ctx{margin-top:0;background:var(--sky) url(/assets/patterns/iconpattern.svg) 0 0/420px;padding:clamp(24px,5vw,56px)}
+.ctx div.in{background:var(--sky);padding:32px;max-width:560px}
+.ctx h4{font:500 2.2rem/1.1 var(--serif);margin:0 0 20px}
+
+/* ---- The system: one shape, two roles, and the ground decides light or dark ---- */
+.b{--ink:22,36,31;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:var(--r);font:700 17px/1.2 Calibri,Carlito,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .18s ease,box-shadow .18s ease}
+.p{background:rgb(var(--ink));color:#fff}
+.p:hover,.p.h{background:#33443E}.p:active,.p.a{background:#000}
+.dark .p{background:#fff;color:var(--cat)}
+.dark .p:hover,.dark .p.h{background:#DCE3E1}.dark .p:active,.dark .p.a{background:#C3CECB}
+.s{background:var(--sf);color:var(--cat);box-shadow:inset 0 0 0 var(--lw) var(--sl)}
+.s:hover,.s.h{background:var(--sh)}.s:active,.s.a{background:var(--sa)}
+.dark .s{background:var(--dsf);color:#fff;box-shadow:inset 0 0 0 var(--lw) var(--dsl)}
+.dark .s:hover,.dark .s.h{background:var(--dsh)}.dark .s:active,.dark .s.a{background:var(--dsa)}
+.b:focus-visible,.b.f{outline:3px solid var(--cat);outline-offset:3px}.dark .b:focus-visible,.dark .b.f{outline-color:#fff}
+.o1{--r:4px;--lw:0px;--sl:transparent;--dsl:transparent;--sf:rgba(22,36,31,.07);--sh:rgba(22,36,31,.11);--sa:rgba(22,36,31,.12);--dsf:rgba(255,255,255,.15);--dsh:rgba(255,255,255,.21);--dsa:rgba(255,255,255,.25)}
+.o2{--r:0px;--lw:1.5px;--sl:rgba(22,36,31,.55);--dsl:rgba(255,255,255,.6);--sf:transparent;--sh:rgba(22,36,31,.08);--sa:rgba(22,36,31,.12);--dsf:transparent;--dsh:rgba(255,255,255,.14);--dsa:rgba(255,255,255,.22)}
+.o3{--r:999px;--lw:1px;--sl:rgba(255,255,255,.75);--dsl:rgba(255,255,255,.35);--sf:rgba(255,255,255,.45);--sh:rgba(255,255,255,.68);--sa:rgba(255,255,255,.85);--dsf:rgba(255,255,255,.12);--dsh:rgba(255,255,255,.22);--dsa:rgba(255,255,255,.25)}
+.o1 .w{--sf:rgba(161,196,232,.42);--sh:rgba(161,196,232,.68);--sa:rgba(161,196,232,.9)}
+.o2 .w{--sh:rgba(161,196,232,.35);--sa:rgba(161,196,232,.6)}
+.o3 .w{--sl:rgba(46,77,72,.3);--sf:rgba(161,196,232,.28);--sh:rgba(161,196,232,.5);--sa:rgba(161,196,232,.75)}
+.o4{--r:4px}
+.o3 .s{backdrop-filter:blur(8px)}
+/* today */
+.t{display:inline-flex;align-items:center;font-weight:700;text-decoration:none;border-radius:3px;color:var(--cat)}
+.today{display:flex;flex-wrap:wrap;gap:0;margin-top:24px}
+.today>span{padding:22px;display:flex;align-items:center}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.states{grid-template-columns:1fr}}
+@media(max-width:600px){.g{padding:16px;min-height:170px}.b{padding-inline:16px}.ctx div.in{padding:22px}.ctx h4{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<h1>Four button systems</h1>
+<p>Each has one shape and two roles. The background decides whether the light or dark version is used, so no button is ever a color sitting on another color. Hover, press and tab to them: only the fill changes, and nothing moves.</p>
+<h3>What the site has now</h3>
+<div class="today" aria-hidden="true">
+<span style="background:#A1C4E8"><i class="t" style="font-style:normal;background:#16241F;color:#EAECED;padding:12px 24px">Primary</i></span>
+<span style="background:#A1C4E8"><i class="t" style="font-style:normal;border:1.5px solid #16241F;padding:12px 24px">Outline, 1.5 px</i></span>
+<span style="background:#A1C4E8"><i class="t" style="font-style:normal;font-size:16px;border:1px solid #16241F;padding:12px 20px">Outline, 1 px, smaller</i></span>
+<span style="background:#2E4D48"><i class="t" style="font-style:normal;background:#A1C4E8;padding:12px 24px">Blue on green</i></span>
+<span style="background:#16241F"><i class="t" style="font-style:normal;font-size:16px;background:#EAECED;padding:13px 22px">Grey on dark</i></span>
+<span><i class="t" style="font-style:normal;border:1.5px solid #16241F;padding:8px 20px">Short outline</i></span>
+</div>
+</header>
+<main id="m"></main>
+<script>
+{
+const G=[["White","#fff","w"],["Soft sky","#D5E4F5",""],["Soft sage","#D3D7C5",""],["Sky","#A1C4E8",""],["Sage","#959A7B",""],["Rose","#BF9094",""],["River green","#2E4D48","dark"],["Near black","#16241F","dark"]];
+const O=[["o1","1. Tinted glass","The secondary button is a see-through tint with no outline at all. It darkens whatever it sits on, or lightens it on dark backgrounds, so it always belongs to the section it is in. On white it is a light sky tint, never grey. Corners are barely rounded."],
+["o2","2. Fine outline","The secondary button is clear with one consistent outline, and fills with a light tint on hover. Corners are square, matching the cards and photos on the site. This is the most traditional of the three."],
+["o3","3. Frosted pill","The secondary button is frosted white glass with a hairline edge and fully rounded ends. It is the softest and most modern, and the furthest from the square cards."],
+["o3 o4","4. Frosted glass","The same frosted white glass and hairline edge as option 3, with the barely rounded corners of option 1, so it sits comfortably beside the square cards."]];
+const b=(k,t,x="")=>`<button type="button" class="b ${k} ${x}">${t}</button>`;
+const st=[["","Normal"],["h","Hover"],["a","Pressed"],["f","Keyboard focus"]];
+document.getElementById("m").innerHTML=O.map(([c,n,d])=>`<section class="${c}"><div class="wrap"><h2>${n}</h2><p>${d}</p>
+<h3>On every background</h3><div class="grid">${G.map(([l,h,k])=>`<div class="g ${k}" style="background:${h};${k=="dark"?"color:#fff":""}"><span>${l}</span><div class="row">${b("p","Primary")}${b("s","Secondary")}</div></div>`).join("")}</div>
+<h3>States</h3><div class="states">${[["#fff","w"],["#A1C4E8",""],["#2E4D48","dark"]].map(([h,k])=>`<div class="${k}" style="background:${h};${k?"color:#fff":""}">${st.map(([x,l])=>b("p",l,x)+b("s",l,x)).join("")}</div>`).join("")}</div>
+<h3>In place</h3><div class="ctx"><div class="in"><h4>Support Jordan River Chamber Orchestra.</h4><div class="row">${b("p","Become an inaugural sponsor")}${b("s","Explore sponsorships")}</div></div></div>
+</div></section>`).join("");
+}
+</script>
+</body>
+</html>
