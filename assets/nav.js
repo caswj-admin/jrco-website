@@ -3,7 +3,7 @@
   function set(open) {
     n.classList.toggle('open', open);
     t.setAttribute('aria-expanded', open ? 'true' : 'false');
-    t.textContent = open ? 'Close' : 'Menu';
+    t.firstChild.data = open ? 'Close' : 'Menu'; // only the word, so the button keeps its string
   }
   if (t && n) {
     t.addEventListener('click', function () { set(!n.classList.contains('open')); });

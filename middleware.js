@@ -55,7 +55,7 @@ body{background:var(--sky);min-height:100vh;display:grid;place-items:center;padd
 main{background:#fff;width:min(460px,100%);padding:clamp(28px,6vw,48px)}
 h1{font-size:2.2rem;color:var(--riv);margin:28px 0 12px}
 label{display:block;font-weight:700;margin:24px 0 6px}
-input{width:100%;min-height:48px;padding:10px 12px;font:inherit;border:1.5px solid var(--cat);border-radius:3px}
+input{width:100%;min-height:48px;padding:10px 12px;font:inherit;border:1px solid var(--cat);border-radius:4px}
 .err{font-weight:700;margin:10px 0 0}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:20px}
 </style>
@@ -72,5 +72,6 @@ ${wrong ? '<p class="err" id="err" role="alert">That password didn\u2019t work. 
 <div class="row"><button class="btn" type="submit">View page</button><a href="/">Back to home</a></div>
 </form>
 </main>
+<script src="/assets/buttons.js" defer></script>
 </body>
 </html>`;

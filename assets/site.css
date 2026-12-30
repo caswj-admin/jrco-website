@@ -1,10 +1,9 @@
-:root{--fog:#EAECED;--sky:#A1C4E8;--rose:#BF9094;--sage:#959A7B;--riv:#2E4D48;--cat:#16241F;--mute:#45504B;--line:#D5DADB;--serif:'Minion Pro','Crimson Pro',Georgia,serif;--sans:Calibri,Carlito,'Source Sans 3',system-ui,sans-serif}
+:root{--fog:#EAECED;--sky:#A1C4E8;--rose:#BF9094;--sage:#959A7B;--riv:#2E4D48;--cat:#16241F;--mute:#45504B;--serif:'Minion Pro','Crimson Pro',Georgia,serif;--sans:Calibri,Carlito,'Source Sans 3',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
 body{margin:0;background:#fff;color:var(--cat);font:18px/1.6 var(--sans);overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:var(--riv)}a:hover{color:var(--cat)}
-:focus-visible{outline:3px solid var(--riv);outline-offset:3px}
 .wrap{max-width:1200px;margin:0 auto;padding-inline:max(16px,4vw)}
 h1,h2,h3{font-family:var(--serif);line-height:1.08;margin:0}
 h1{font-weight:500;font-size:clamp(2.4rem,5.4vw,4.2rem)}
@@ -13,17 +12,12 @@ h3{font-weight:600;font-size:1.5rem}
 .kicker{margin:0 0 10px;font-weight:700;color:var(--riv)}
 .lead{font-size:20px;max-width:640px;margin:22px 0 0}
 .muted{color:var(--mute);font-size:16px}
-.btn{display:inline-flex;align-items:center;min-height:48px;text-decoration:none;background:var(--cat);color:var(--fog);font-weight:700;padding:12px 24px;border-radius:3px}
-.btn:hover{background:var(--riv);color:#fff}
-.btn.alt{background:transparent;color:var(--cat);border:1.5px solid var(--cat)}
-.btn.alt:hover{background:var(--cat);color:var(--fog)}
 .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 header.site{background:var(--fog)}
 header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-block:14px}
 header.site .logo img{height:60px;width:auto}
 nav.main{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;font-weight:700}
-nav.main a:not(.btn){text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
-nav.main a[aria-current]{border-color:var(--rose)}
+nav.main a:not(.btn){--px:0px;position:relative;text-decoration:none;padding:10px 0}
 .band{padding-block:clamp(48px,7vw,96px)}
 .fog{background:var(--fog)}
 .skyband{background:var(--sky)}
@@ -54,7 +48,7 @@ dl.facts dt{font-weight:700}dl.facts dd{margin:0;text-align:end}
 .tbd{color:var(--mute);font-style:italic}
 .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
 .person{background:#fff;padding:28px;display:flex;flex-wrap:wrap;gap:24px}
-.person .shot{flex:0 0 160px;aspect-ratio:4/5;background:#CBD8DE;display:grid;place-items:center;font:600 2.4rem var(--serif);color:var(--riv)}
+.person .shot{flex:0 0 160px;aspect-ratio:4/5;background:var(--sky-soft);display:grid;place-items:center;font:600 2.4rem var(--serif);color:var(--riv)}
 .person .shot img{width:100%;height:100%;object-fit:cover}
 .person .bio{flex:1 1 220px}
 .person .role{margin:2px 0 12px;color:var(--mute);font-size:16px}
@@ -64,17 +58,17 @@ footer.site .top img{height:170px;width:auto}
 footer.site h2{font:700 16px var(--sans);color:var(--sky);margin:0 0 8px}
 footer.site .col{display:flex;flex-direction:column;gap:6px}
 footer.site a{color:var(--fog)}
-footer.site .bottom{border-top:1px solid var(--riv);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding-block:20px 28px;font-size:15px}
+footer.site .bottom{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding-block:20px 28px;font-size:15px}
 .links{display:flex;flex-wrap:wrap;gap:48px}
 @media(max-width:600px){body{font-size:17px}.person .shot{flex-basis:120px}}
 .card.rivband{background:var(--riv);color:var(--fog)}
-footer.site .partners{display:flex;flex-wrap:wrap;gap:28px 0;padding-block:32px;border-top:1px solid var(--riv)}
+footer.site .partners{display:flex;flex-wrap:wrap;gap:28px 0;padding-block:32px;border-top:1px solid var(--line)}
 footer.site .pgroup{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;gap:16px;padding-inline:28px}
-footer.site .pgroup.gov{border-left:1px solid var(--riv)}
+footer.site .pgroup.gov{border-left:1px solid var(--line)}
 footer.site .plabel{margin:0;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sky)}
 footer.site .plogos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 40px}
 footer.site .plogos img{height:46px;width:auto}
-@media(max-width:860px){footer.site .pgroup{flex-basis:100%;padding-inline:0}footer.site .pgroup.gov{border-left:0;border-top:1px solid var(--riv);padding-top:28px}}
+@media(max-width:860px){footer.site .pgroup{flex-basis:100%;padding-inline:0}footer.site .pgroup.gov{border-left:0;border-top:1px solid var(--line);padding-top:28px}}
 footer.site .affil{margin:0 0 24px;max-width:720px}
 .nw{white-space:nowrap}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -115,27 +109,18 @@ footer.site .plogos img[src*="WJS"]{height:50px}
 footer.site .plogos img[src*="west-jordan-city"]{height:46px}
 footer.site .plogos img[src*="ZAP"]{height:40px}
 footer.site .plogos img[src*="UtahDivision"]{height:38px}
-@media(max-width:900px){footer.site .top{grid-template-columns:1fr;justify-items:center;text-align:center}footer.site .links{justify-content:center}footer.site .col{align-items:center}footer.site .partners{grid-template-columns:1fr}footer.site .pgroup{padding-inline:0}footer.site .pgroup.gov{border-left:0;border-top:1px solid var(--riv);padding-top:28px;margin-top:28px}footer.site .bottom{justify-content:center;text-align:center}}
-@media(max-width:1100px){footer.site .partners{grid-template-columns:1fr}footer.site .pgroup{padding-inline:0}footer.site .pgroup.gov{border-left:0;border-top:1px solid var(--riv);padding-top:28px;margin-top:28px}}
+@media(max-width:900px){footer.site .top{grid-template-columns:1fr;justify-items:center;text-align:center}footer.site .links{justify-content:center}footer.site .col{align-items:center}footer.site .partners{grid-template-columns:1fr}footer.site .pgroup{padding-inline:0}footer.site .pgroup.gov{border-left:0;border-top:1px solid var(--line);padding-top:28px;margin-top:28px}footer.site .bottom{justify-content:center;text-align:center}}
+@media(max-width:1100px){footer.site .partners{grid-template-columns:1fr}footer.site .pgroup{padding-inline:0}footer.site .pgroup.gov{border-left:0;border-top:1px solid var(--line);padding-top:28px;margin-top:28px}}
 .jr-s1art{left:max(32px,calc((100vw - 1000px) / 2 + 105px))}
-.btn{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
-.btn:hover,.btn:focus-visible{transform:translateY(-1px)}
-.jr-panel a{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
-.jr-panel a:hover,.jr-panel a:focus-visible{transform:translateY(-1px)}
-.jr-panel a[style*="background: #EAECED"]:hover,.jr-panel a[style*="background: #EAECED"]:focus-visible{background:#A1C4E8!important;border-color:#A1C4E8!important}
-.jr-panel a[style*="color: #EAECED"]:hover,.jr-panel a[style*="color: #EAECED"]:focus-visible{background:#EAECED!important;color:#16241F!important}
-.jr-panel a[style*="background: #16241F"]:hover,.jr-panel a[style*="background: #16241F"]:focus-visible{background:#2E4D48!important;border-color:#2E4D48!important}
-.jr-panel a[style*="background: transparent"]:hover,.jr-panel a[style*="background: transparent"]:focus-visible{background:#16241F!important;color:#FFFFFF!important}
 #jr-carousel button{transition:background-color .2s ease}
 #jr-carousel button:hover{background-color:rgba(234,236,237,.18)!important}
-@media(prefers-reduced-motion:reduce){.btn,.jr-panel a{transition:none}.btn:hover,.jr-panel a:hover{transform:none}}
 
 /* Musicians: compact cards with a bio pop-up */
 .people{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .person{flex-direction:column;flex-wrap:nowrap;gap:18px;padding:24px}
 .person .shot{flex:none;width:100%}
 .person .bio{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start}
-.person .bio .btn{margin-top:auto;min-height:44px;padding:8px 20px}
+.person .bio .btn{margin-top:auto}
 .person .bio .role{margin-bottom:16px}
 .biodlg{border:0;padding:0;background:#fff;color:var(--cat);width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 48px);border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .biodlg::backdrop{background:rgba(22,36,31,.72)}
@@ -144,29 +129,20 @@ footer.site .plogos img[src*="UtahDivision"]{height:38px}
 .biodlg .role{margin:0;color:var(--mute);font-size:16px}
 .biodlg p{margin:0 0 1em}
 .biodlg-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--cat);font-size:32px;line-height:1;cursor:pointer}
-.biodlg-x:hover,.biodlg-x:focus-visible{background:var(--fog)}
+.biodlg-x:hover,.biodlg-x:focus-visible{background:var(--b2-h)}
 .biodlg .biodlg-close{margin-top:12px}
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:600px){.biodlg-in{padding:48px 22px 28px}}
 
-/* Buttons: real <button> elements use the site font; focus ring is visible on light and dark backgrounds */
-.btn,.biodlg-x{font:inherit;cursor:pointer}
-.biodlg-x{font-size:32px}
-:focus-visible{outline:3px solid var(--riv);outline-offset:3px;box-shadow:0 0 0 3px #EAECED}
 
-/* Pressed state (mouse down or Space/Enter held) */
-.btn:active{background:var(--cat);color:#fff;transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.4);transition-duration:.05s}
-.btn.alt:active{background:var(--riv);color:#fff;border-color:var(--riv);transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
-.jr-panel a:active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
 #jr-carousel button:active{background-color:rgba(234,236,237,.32)!important}
-.biodlg-x:active{background:var(--line)}
-@media(prefers-reduced-motion:reduce){.btn:active,.btn.alt:active,.jr-panel a:active{transform:none}}
+.biodlg-x{font:inherit;font-size:32px;line-height:1}
+.biodlg-x:active{background:var(--b2-a)}
 
 /* Menu: full list on wide screens, collapsible on narrow ones */
-.nav-toggle{display:none}
-nav.main a.btn{padding:8px 20px;min-height:44px}
+.btn.nav-toggle{display:none}
 @media(max-width:1180px){
-.js .nav-toggle{display:inline-flex;min-height:44px;padding:8px 20px}
+.js .btn.nav-toggle{display:inline-flex}
 .js nav.main{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding-bottom:10px}
 .js nav.main.open{display:flex}
 .js nav.main a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line)}
@@ -199,9 +175,6 @@ html{scroll-padding-top:96px}
 .opp{display:flex;flex-direction:column;align-items:flex-start;padding:28px}
 .opp .btn{margin-top:auto}
 .sponsors+.btns{margin-top:24px}
-.rivband .btn.light{background:var(--fog);color:var(--cat)}
-.rivband .btn.light:hover{background:#fff}
-.rivband :focus-visible{outline-color:#EAECED;box-shadow:none}
 /* Sponsorship campaign pages */
 .cols>.zf{align-self:flex-start}
 dl.terms{margin:24px 0 32px}dl.terms dt{font-weight:700;border-top:1px solid var(--line);padding-top:12px}dl.terms dd{margin:2px 0 12px}
@@ -209,3 +182,62 @@ dl.terms{margin:24px 0 32px}dl.terms dt{font-weight:700;border-top:1px solid var
 .zf{padding:20px}.zf h3{margin-bottom:12px}
 .zf div[style*="max-width"]{max-width:none!important;width:100%!important}
 .zf-scroll{max-height:min(640px,75vh);overflow-y:auto;border-radius:16px}
+/* Menu bar: white, not grey */
+header.site{background:#fff}
+/* Home: color in place of the grey bands */
+#concert .kicker{color:var(--sky)}
+#concert .card.white{color:var(--cat)}#concert .card.white .kicker{color:var(--riv)}
+#programs .cols{gap:24px}
+#programs .cols>.card{flex:1 1 300px;border:0;--line:rgba(22,36,31,.28)}
+#programs .cols>.card .kicker{color:var(--cat)}
+#programs .cols>.card:nth-child(1){background:var(--sky)}
+#programs .cols>.card:nth-child(2){background:var(--sage)}
+#programs .cols>.card:nth-child(3){background:var(--rose)}
+/* Soft versions of the brand colors separate sections, in place of grey */
+:root{--sky-soft:#D5E4F5;--rose-soft:#EBD9DB;--sage-soft:#D3D7C5}
+.fog,.card{background:var(--sky-soft)}
+.card.white{background:#fff}
+#support{background:var(--sage-soft)}
+/* Designer's tileable patterns, small enough to show several repeats */
+.pat{height:72px;background:var(--riv) url(/assets/patterns/plaid.svg) 0 12px/144px auto repeat}
+.pat-cattails{height:108px;background:var(--fog) url(/assets/patterns/cattails.svg) 0 -54px/440px auto repeat}
+
+/* ================= Buttons and borders: one system for every page =================
+   Three grounds set the colors. White is the default. Put on-color on a section with a colored or soft
+   background, on-dark on river green or near black. A white card inside either one goes back to white.
+     --b  primary fill      --b-t text   --b-h hover   --b-a pressed
+     --b2 secondary fill    --b2-l edge  --b2-h hover  --b2-a pressed   --b2-t text
+     --line hairline dividers and card edges           --focus keyboard outline                       */
+:root,.on-white,header.site,.card.white,.person,.biodlg{--b:#16241F;--b-t:#fff;--b-h:#33443E;--b-a:#000;--b2:rgba(161,196,232,.28);--b2-l:rgba(46,77,72,.3);--b2-h:rgba(161,196,232,.5);--b2-a:rgba(161,196,232,.75);--b2-t:#16241F;--line:rgba(46,77,72,.24);--focus:#16241F}
+.on-color,.fog,.skyband,.card:not(.white){--b:#16241F;--b-t:#fff;--b-h:#33443E;--b-a:#000;--b2:rgba(255,255,255,.45);--b2-l:rgba(255,255,255,.75);--b2-h:rgba(255,255,255,.68);--b2-a:rgba(255,255,255,.85);--b2-t:#16241F;--line:rgba(22,36,31,.28);--focus:#16241F}
+.on-dark,.rivband,.card.rivband,footer.site{--b:#fff;--b-t:#16241F;--b-h:#DCE3E1;--b-a:#C3CECB;--b2:rgba(255,255,255,.12);--b2-l:rgba(255,255,255,.35);--b2-h:rgba(255,255,255,.22);--b2-a:rgba(255,255,255,.25);--b2-t:#fff;--line:rgba(255,255,255,.28);--focus:#fff}
+
+/* Shape: 48px tall, 4px corners. In the menu bar and on musician cards, 44px. */
+.btn{--px:24px;position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px var(--px);border:0;border-radius:4px;font:700 17px/1.2 var(--sans);text-align:center;text-decoration:none;cursor:pointer;transition:background-color .18s ease}
+:is(header.site,.person .bio) .btn{--px:20px;min-height:44px}
+.btn,.btn:hover{background:var(--b);color:var(--b-t)}
+.btn.alt,.btn.alt:hover{background:var(--b2);color:var(--b2-t);box-shadow:inset 0 0 0 1px var(--b2-l)}
+@media(hover:hover){.btn:hover{background:var(--b-h)}.btn.alt:hover{background:var(--b2-h)}}
+.btn:active{background:var(--b-a)}.btn.alt:active{background:var(--b2-a)}
+
+/* Hover: a violin string is drawn under the words, rings and settles (assets/buttons.js adds the string) */
+.str{position:absolute;left:var(--px);bottom:6px;width:calc(100% - 2*var(--px));height:5px;overflow:visible;pointer-events:none;fill:none;stroke:currentColor;stroke-width:2;clip-path:inset(-6px 100% -6px 0);transition:clip-path .3s cubic-bezier(.2,.7,.2,1)}
+.str path{vector-effect:non-scaling-stroke;transform:scaleY(.02);transform-origin:50% 50%;transform-box:view-box}
+@keyframes string{0%,18%{transform:scaleY(.02)}26%{transform:scaleY(1)}36%{transform:scaleY(-.85)}46%{transform:scaleY(.65)}56%{transform:scaleY(-.48)}66%{transform:scaleY(.32)}76%{transform:scaleY(-.2)}87%{transform:scaleY(.1)}100%{transform:scaleY(.02)}}
+:is(.btn,nav.main a):is(:focus-visible,[aria-current]) .str{clip-path:inset(-6px 0 -6px 0)}
+:is(.btn,nav.main a):focus-visible .str path{animation:string .95s linear}
+@media(hover:hover){:is(.btn,nav.main a):hover .str{clip-path:inset(-6px 0 -6px 0)}:is(.btn,nav.main a):hover .str path{animation:string .95s linear}}
+@media(prefers-reduced-motion:reduce){.btn,.str{transition:none}.str path{animation:none!important}}
+
+/* Menu links use the same string. The current page keeps its string, in rose. In the narrow menu it lies on the divider. */
+nav.main a[aria-current]:not(.btn) .str{stroke:var(--rose)}
+@media(max-width:1180px){.js nav.main a:not(.btn) .str{bottom:-3px}}
+
+/* Quiet link: for a text link that stands on its own under a card */
+.quiet{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.quiet:hover{text-decoration-thickness:3px}
+
+/* Borders: cards are square, dividers are 1px, and a white card needs an edge only on white */
+:is(.on-color,.on-dark,.fog,.skyband,.rivband) .card.white{border:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+#jr-carousel .on-dark>button:focus-visible{outline-offset:-3px}
