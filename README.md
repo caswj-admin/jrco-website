@@ -11,7 +11,14 @@ index.html                 Home (banner, mission, concert)
 auditions/index.html       Audition process, dates, excerpt downloads
 musicians/index.html       Leadership, with bios in a pop-up
 donate/index.html          Donation page (Zeffy form to be embedded)
-sponsors/index.html        Inaugural sponsors (more than $1,000 contributed in 2027)
+sponsors/index.html        Sponsorship options and the inaugural sponsor roll (more than $1,000 in 2027)
+sponsors/inaugural/index.html     Inaugural Sponsorship page with its Zeffy form
+sponsors/season/index.html        Season Sponsorship page with its Zeffy form
+sponsors/chair/index.html         Chair Sponsorship page with its Zeffy shop
+sponsors/concert/index.html       Concert Title Sponsorship page with its Zeffy form
+middleware.js              Password page in front of /sponsors/ while it is being designed (delete to open it)
+assets/looks.css, looks.js Sponsors design experiment and its switcher
+assets/patterns/           Designer's tileable patterns (SVG), unedited
 assets/site.css            All styles
 assets/banner.js           Home page banner (auto-advance, arrows, dots, pause)
 assets/nav.js              Menu button on narrow screens

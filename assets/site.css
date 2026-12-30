@@ -194,3 +194,18 @@ html{scroll-padding-top:96px}
 .sponsors{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:24px}
 .sponsors a{display:grid;place-items:center;min-height:180px;padding:28px;background:var(--cat)}
 .sponsors img{max-width:100%;max-height:120px;height:auto;width:auto}
+/* Sponsors page: opportunity cards and buttons on the dark green band */
+.opps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:24px;margin-top:24px}
+.opp{display:flex;flex-direction:column;align-items:flex-start;padding:28px}
+.opp .btn{margin-top:auto}
+.sponsors+.btns{margin-top:24px}
+.rivband .btn.light{background:var(--fog);color:var(--cat)}
+.rivband .btn.light:hover{background:#fff}
+.rivband :focus-visible{outline-color:#EAECED;box-shadow:none}
+/* Sponsorship campaign pages */
+.cols>.zf{align-self:flex-start}
+dl.terms{margin:24px 0 32px}dl.terms dt{font-weight:700;border-top:1px solid var(--line);padding-top:12px}dl.terms dd{margin:2px 0 12px}
+.skyband .kicker a{color:inherit}
+.zf{padding:20px}.zf h3{margin-bottom:12px}
+.zf div[style*="max-width"]{max-width:none!important;width:100%!important}
+.zf-scroll{max-height:min(640px,75vh);overflow-y:auto;border-radius:16px}
