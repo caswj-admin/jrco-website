@@ -1,0 +1,95 @@
+/* MOCKUP ONLY: three color looks for the sponsor pages. The chosen one moves into site.css.
+   Each ground sets: --g background, --t text, --h headings, --b button fill, --bt button text. */
+.looks{position:fixed;z-index:60;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;max-width:calc(100vw - 16px);overflow-x:auto;padding:6px 6px 6px 14px;border-radius:8px;background:#fff;color:var(--cat);box-shadow:0 4px 24px rgba(22,36,31,.4);font-size:15px;white-space:nowrap}
+.looks a{padding:8px 12px;border-radius:5px;color:var(--cat);text-decoration:none}
+.looks a[aria-current]{background:var(--cat);color:#fff}
+@media(max-width:600px){.looks b{display:none}.looks{padding-left:6px;font-size:13px;gap:0}.looks a{padding:8px}}
+body{padding-bottom:64px;background:var(--cat)}
+main{background:#fff}
+
+/* Shared: everything on a ground takes its colors from that ground */
+:is([data-look=a],[data-look=b],[data-look=c]) :is(main .band,main .opp,main .card.white){background:var(--g);color:var(--t);--line:color-mix(in srgb,currentColor 28%,transparent)}
+:is([data-look=a],[data-look=b],[data-look=c]) main :is(h1,h2,h3,.kicker){color:var(--h)}
+:is([data-look=a],[data-look=b],[data-look=c]) main :is(.muted,a:not(.btn)){color:inherit}
+:is([data-look=a],[data-look=b],[data-look=c]) main .btn{background:var(--b);color:var(--bt);border:1.5px solid var(--b)}
+:is([data-look=a],[data-look=b],[data-look=c]) main .btn.alt{background:transparent;color:var(--t);border-color:currentColor}
+:is([data-look=a],[data-look=b],[data-look=c]) main .btn:hover{background:var(--t);color:var(--g);border-color:var(--t)}
+:is([data-look=a],[data-look=b],[data-look=c]) main .opp{border:0}
+:is([data-look=a],[data-look=b],[data-look=c]) main :focus-visible{outline-color:var(--t);box-shadow:none}
+
+/* Grounds */
+[data-look] main{--g:#fff;--t:var(--cat);--h:var(--riv);--b:var(--cat);--bt:#fff}
+[data-look] main .card.white:not(.opp){--g:#fff;--t:var(--cat);--h:var(--riv);--b:var(--cat);--bt:#fff}
+
+/* ---------- A: Color blocks. Each sponsorship owns a color, on its panel and its page. ---------- */
+[data-look=a] main :is([aria-labelledby=t],[aria-labelledby=w]){--g:var(--sky);--h:var(--cat)}
+[data-look=a] main :is([aria-labelledby=s],[aria-labelledby=j]){--g:var(--riv);--t:var(--fog);--h:#fff;--b:var(--sky);--bt:var(--cat)}
+[data-look=a] main [aria-labelledby=c]{--g:var(--cat);--t:var(--fog);--h:var(--sky)}
+[data-look=a] main #opportunities{padding-bottom:0}
+[data-look=a] main #opportunities .opps{gap:0;margin:32px calc(50% - 50vw) 0;grid-template-columns:repeat(4,1fr)}
+[data-look=a] main .opp{padding:clamp(28px,3vw,48px);min-height:340px;--t:var(--cat);--h:var(--cat)}
+[data-look=a] main .opp:nth-child(1){--g:var(--sage)}
+[data-look=a] main .opp:nth-child(2){--g:var(--rose)}
+[data-look=a] main .opp:nth-child(3){--g:var(--cat);--t:var(--fog);--h:#fff}
+[data-look=a] main .opp:nth-child(4){--g:var(--sky)}
+@media(max-width:1000px){[data-look=a] main #opportunities .opps{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){[data-look=a] main #opportunities .opps{grid-template-columns:1fr}[data-look=a] main .opp{min-height:0}[data-look=a] main .opp .btn{margin-top:12px}}
+/* A subpages: page color on the hero and behind the form */
+[data-look=a][data-page=inaugural] main{--own:var(--riv)}
+[data-look=a][data-page=season] main{--own:var(--sage)}
+[data-look=a][data-page=concert] main{--own:var(--rose)}
+[data-look=a][data-page=chair] main{--own:var(--cat)}
+[data-look=a]:is([data-page=inaugural],[data-page=season],[data-page=concert],[data-page=chair]) main [aria-labelledby=t]{--g:var(--own)}
+[data-look=a]:is([data-page=inaugural],[data-page=chair]) main [aria-labelledby=t]{--t:var(--fog);--h:#fff}
+[data-look=a] main .band:has(.zf){isolation:isolate;overflow:clip}
+[data-look=a] main .zf{position:relative}
+[data-look=a] main .zf::before{content:"";position:absolute;z-index:-1;background:var(--own);inset:-600px -100vw -3000px -20px}
+@media(min-width:861px){[data-look=a] main .cols:has(.zf){gap:80px}[data-look=a] main .zf::before{left:-40px}}
+@media(max-width:860px){[data-look=a] main .cols:has(.zf){flex-direction:column;gap:72px}[data-look=a] main .cols:has(.zf)>*{flex:none;width:100%}[data-look=a] main .zf::before{left:-100vw;top:-36px}}
+[data-look=a][data-page=donate] main .band.fog{--g:var(--riv)}
+
+/* ---------- B: Evening river. Deep greens throughout, brand colors as the light. ---------- */
+[data-look=b] main .band{--t:var(--fog);--h:#fff;--b:var(--sky);--bt:var(--cat)}
+[data-look=b] main :is([aria-labelledby=t],#opportunities,[aria-labelledby=w]){--g:var(--cat)}
+[data-look=b] main :is(.fog,[aria-labelledby=c],[aria-labelledby=s]){--g:var(--riv)}
+[data-look=b] main .kicker{color:var(--sky)}
+[data-look=b] main .opp{--t:var(--cat);--h:var(--cat);--b:var(--cat);--bt:#fff}
+[data-look=b] main .opp:nth-child(1){--g:var(--sky)}
+[data-look=b] main .opp:nth-child(2){--g:var(--rose)}
+[data-look=b] main .opp:nth-child(3){--g:var(--sage)}
+[data-look=b] main .opp:nth-child(4){--g:var(--fog)}
+[data-look=b] main [aria-labelledby=c] h3{color:var(--sky)}
+[data-look=b] main [aria-labelledby=w] .opps>:nth-child(1) h3{color:var(--sky)}
+[data-look=b] main [aria-labelledby=w] .opps>:nth-child(2) h3{color:var(--rose)}
+[data-look=b] main [aria-labelledby=w] .opps>:nth-child(3) h3{color:var(--sage)}
+[data-look=b] main dl.terms dt{color:var(--sky)}
+[data-look=b] main [aria-labelledby=j]{--g:var(--sky);--t:var(--cat);--h:var(--cat);--b:var(--cat);--bt:#fff}
+
+/* ---------- C: Soft meadow. Light tints of the brand colors in place of grey and white. ---------- */
+[data-look=c] main{--skyt:color-mix(in srgb,var(--sky) 42%,#fff);--roset:color-mix(in srgb,var(--rose) 34%,#fff);--saget:color-mix(in srgb,var(--sage) 36%,#fff)}
+[data-look=c] main .pat{height:108px;background:var(--fog) url(/assets/patterns/cattails.svg) 0 -54px/440px auto repeat}
+[data-look=c] main [aria-labelledby=t]{--g:var(--sky);--h:var(--cat)}
+[data-look=c] main :is([aria-labelledby=s],[aria-labelledby=w]){--g:var(--roset)}
+[data-look=c] main #opportunities{--g:var(--saget)}
+[data-look=c] main [aria-labelledby=c]{--g:var(--skyt)}
+[data-look=c] main .opp{--g:#fff}
+[data-look=c] main [aria-labelledby=j]{--g:var(--riv);--t:var(--fog);--h:#fff;--b:var(--fog);--bt:var(--cat)}
+[data-look=c] main .band.fog:not([aria-labelledby]){--g:var(--skyt)}
+[data-look=c][data-page=season] main [aria-labelledby=t]{--g:var(--sage)}
+[data-look=c][data-page=season] main .band.fog:not([aria-labelledby]){--g:var(--saget)}
+[data-look=c][data-page=concert] main [aria-labelledby=t]{--g:var(--rose)}
+[data-look=c][data-page=concert] main .band.fog:not([aria-labelledby]){--g:var(--roset)}
+[data-look=c][data-page=chair] main [aria-labelledby=t]{--g:var(--riv);--t:var(--fog);--h:#fff}
+[data-look=c][data-page=chair] main .band.fog:not([aria-labelledby]){--g:var(--saget)}
+
+/* ---------- Designer's tileable patterns (assets/patterns, unedited) ---------- */
+:is([data-look=a],[data-look=b]) main .pat{height:56px;background:var(--riv) url(/assets/patterns/plaid.svg) 0 28px/336px auto repeat}
+/* Pattern panel on the right of the header, wide screens only, never under text */
+@media(min-width:1000px){
+:is([data-look=a]:is([data-page=sponsors],[data-page=donate]),[data-look=b],[data-look=c]) main [aria-labelledby=t]{position:relative}
+:is([data-look=a]:is([data-page=sponsors],[data-page=donate]),[data-look=b],[data-look=c]) main [aria-labelledby=t] .wrap>*{max-width:min(620px,54vw)}
+:is([data-look=a]:is([data-page=sponsors],[data-page=donate]),[data-look=b],[data-look=c]) main [aria-labelledby=t]::after{content:"";position:absolute;inset:0 0 0 62%;background:var(--pt)}
+[data-look=a] main{--pt:url(/assets/patterns/iconpattern.svg) 0 0/420px auto repeat}
+[data-look=b] main{--pt:url(/assets/patterns/diamonds.svg) 0 0/220px auto repeat}
+[data-look=c] main{--pt:url(/assets/patterns/willows.svg) 0 0/520px auto repeat}
+}
