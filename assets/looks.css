@@ -22,7 +22,7 @@ main{background:#fff}
 [data-look] main .card.white:not(.opp){--g:#fff;--t:var(--cat);--h:var(--riv);--b:var(--cat);--bt:#fff}
 
 /* ---------- A: Color blocks. Each sponsorship owns a color, on its panel and its page. ---------- */
-[data-look=a] main .opp{padding:clamp(28px,3vw,48px);min-height:340px;--t:var(--cat);--h:var(--cat)}
+[data-look=a] main .opp{padding:32px 24px;min-height:340px;--t:var(--cat);--h:var(--cat)}
 [data-look=a] main .opp:nth-child(1){--g:var(--sage)}
 [data-look=a] main .opp:nth-child(2){--g:var(--rose)}
 [data-look=a] main .opp:nth-child(3){--g:var(--cat);--t:var(--fog);--h:#fff}
@@ -70,3 +70,4 @@ main{background:#fff}
 [data-look=a] main #opportunities .opps{gap:0;margin-top:32px;grid-template-columns:repeat(4,1fr)}
 @media(max-width:1000px){[data-look=a] main #opportunities .opps{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){[data-look=a] main #opportunities .opps{grid-template-columns:1fr}}
+[data-look=a] main .opp .btn{padding-inline:18px}
