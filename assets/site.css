@@ -118,10 +118,8 @@ footer.site .plogos img[src*="UtahDivision"]{height:38px}
 @media(max-width:900px){footer.site .top{grid-template-columns:1fr;justify-items:center;text-align:center}footer.site .links{justify-content:center}footer.site .col{align-items:center}footer.site .partners{grid-template-columns:1fr}footer.site .pgroup{padding-inline:0}footer.site .pgroup.gov{border-left:0;border-top:1px solid var(--riv);padding-top:28px;margin-top:28px}footer.site .bottom{justify-content:center;text-align:center}}
 @media(max-width:1100px){footer.site .partners{grid-template-columns:1fr}footer.site .pgroup{padding-inline:0}footer.site .pgroup.gov{border-left:0;border-top:1px solid var(--riv);padding-top:28px;margin-top:28px}}
 .jr-s1art{left:max(32px,calc((100vw - 1000px) / 2 + 105px))}
-.btn{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
-.btn:hover,.btn:focus-visible{transform:translateY(-1px)}
-.jr-panel a{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
-.jr-panel a:hover,.jr-panel a:focus-visible{transform:translateY(-1px)}
+.btn{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.jr-panel a{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
 .jr-panel a[style*="background: #EAECED"]:hover,.jr-panel a[style*="background: #EAECED"]:focus-visible{background:#A1C4E8!important;border-color:#A1C4E8!important}
 .jr-panel a[style*="color: #EAECED"]:hover,.jr-panel a[style*="color: #EAECED"]:focus-visible{background:#EAECED!important;color:#16241F!important}
 .jr-panel a[style*="background: #16241F"]:hover,.jr-panel a[style*="background: #16241F"]:focus-visible{background:#2E4D48!important;border-color:#2E4D48!important}
@@ -155,9 +153,9 @@ body:has(dialog[open]){overflow:hidden}
 :focus-visible{outline:3px solid var(--riv);outline-offset:3px;box-shadow:0 0 0 3px #EAECED}
 
 /* Pressed state (mouse down or Space/Enter held) */
-.btn:active{background:var(--cat);color:#fff;transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.4);transition-duration:.05s}
-.btn.alt:active{background:var(--riv);color:#fff;border-color:var(--riv);transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
-.jr-panel a:active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
+.btn:active{background:var(--cat);color:#fff;box-shadow:inset 0 2px 5px rgba(0,0,0,.4);transition-duration:.05s}
+.btn.alt:active{background:var(--riv);color:#fff;border-color:var(--riv);box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
+.jr-panel a:active{box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
 #jr-carousel button:active{background-color:rgba(234,236,237,.32)!important}
 .biodlg-x:active{background:var(--line)}
 @media(prefers-reduced-motion:reduce){.btn:active,.btn.alt:active,.jr-panel a:active{transform:none}}
