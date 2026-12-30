@@ -117,3 +117,6 @@ main{background:#fff}
 .made{list-style:none;margin:16px 0 32px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 40px}
 @media(max-width:900px){.spon-top{grid-template-columns:minmax(0,1fr)}[data-look=a] main dl.terms{grid-template-columns:minmax(0,1fr)}.made{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.made{grid-template-columns:minmax(0,1fr)}[data-look=a] main .zf{padding:16px}}
+
+/* Inaugural sponsors on river green, so the page keeps some weight now that Ways to sponsor is on white */
+[data-look=a]:not([data-ways=live]) main [aria-labelledby=s]{--g:var(--riv);--t:#fff;--h:#fff;--b:var(--sky);--bt:var(--cat)}
