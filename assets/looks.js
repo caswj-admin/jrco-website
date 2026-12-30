@@ -1,6 +1,6 @@
 /* MOCKUP ONLY: color look switcher for the sponsor pages. Remove before merging. */
 (function(){
-var L=[["a","A: Color blocks"],["b","B: Evening river"],["c","C: Soft meadow"],["now","Current"]];
+var L=[["a","Color blocks"],["now","Current"]];
 var ok=function(v){return L.some(function(l){return l[0]===v})};
 var look=new URLSearchParams(location.search).get("look");
 if(!ok(look))look="a";
