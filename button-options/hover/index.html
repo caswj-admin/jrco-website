@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Button hover options | Jordan River Chamber Orchestra</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&amp;family=Crimson+Pro:ital,wght@0,500;0,600;1,400&amp;display=swap">
+<style>
+/* MOCKUP ONLY: hover effects for review, on the frosted glass buttons. */
+:root{--riv:#2E4D48;--cat:#16241F;--serif:'Minion Pro','Crimson Pro',Georgia,serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--cat);font:18px/1.6 Calibri,Carlito,sans-serif}
+.wrap{max-width:1200px;margin:auto;padding-inline:max(16px,4vw)}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;color:var(--riv)}
+h1{font-size:clamp(2.2rem,5vw,3.4rem)}h2{font-size:clamp(1.8rem,3.4vw,2.4rem)}
+p{max-width:680px;margin:12px 0 24px}
+header{padding-block:56px 24px}
+section{padding-block:44px 56px;border-top:3px solid var(--riv)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.g{padding:28px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.g.w{box-shadow:inset 0 0 0 1px rgba(22,36,31,.16)}
+.play{margin-top:16px;padding:10px 0;border:0;background:none;color:var(--riv);font:700 17px Calibri,Carlito,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+/* Base: frosted glass */
+.b{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:0;border-radius:4px;font:700 17px/1.2 Calibri,Carlito,sans-serif;cursor:pointer;background:var(--f);color:var(--c);box-shadow:inset 0 0 0 1px var(--l);transition:background-color .25s ease}
+.p{--f:#16241F;--c:#fff;--l:transparent;--f2:#2E4D48;--c2:#fff}
+.s{--f:rgba(255,255,255,.45);--c:#16241F;--l:rgba(255,255,255,.75);--f2:#16241F;--c2:#fff;--fh:rgba(255,255,255,.7)}
+.w .s{--f:rgba(161,196,232,.28);--l:rgba(46,77,72,.3);--fh:rgba(161,196,232,.5)}
+.dark .p{--f:#fff;--c:#16241F;--f2:#D3D7C5;--c2:#16241F}
+.dark .s{--f:rgba(255,255,255,.12);--c:#fff;--l:rgba(255,255,255,.35);--f2:#fff;--c2:#16241F;--fh:rgba(255,255,255,.2)}
+.p{--fh:var(--f2)}
+.b:focus-visible{outline:3px solid var(--cat);outline-offset:3px}.dark .b:focus-visible{outline-color:#fff}
+.b:active{filter:brightness(.88)}
+
+/* 1. Color sweep: a second copy of the label is uncovered from left to right */
+.e1 .b::after{content:attr(data-t);content:attr(data-t) / "";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--f2);color:var(--c2);clip-path:inset(0 100% 0 0);transition:clip-path .4s var(--ease)}
+/* 2. String: a line is drawn, then rings and settles */
+.b svg{position:absolute;overflow:visible;pointer-events:none}
+.str{left:24px;right:24px;bottom:6px;width:calc(100% - 48px);height:5px;fill:none;stroke:currentColor;stroke-width:2;clip-path:inset(-6px 100% -6px 0);transition:clip-path .3s var(--ease)}
+.str path{vector-effect:non-scaling-stroke;transform:scaleY(.02);transform-origin:50% 50%;transform-box:view-box}
+@keyframes ring{0%,18%{transform:scaleY(.02)}26%{transform:scaleY(1)}36%{transform:scaleY(-.85)}46%{transform:scaleY(.65)}56%{transform:scaleY(-.48)}66%{transform:scaleY(.32)}76%{transform:scaleY(-.2)}87%{transform:scaleY(.1)}100%{transform:scaleY(.02)}}
+/* 3. Glint: light crosses the glass once */
+.e3 .b::after{content:"";z-index:-1;position:absolute;inset:0 auto 0 0;width:70%;background:linear-gradient(105deg,transparent 15%,var(--gl) 50%,transparent 85%);transform:translateX(-110%)}
+.e3 .p{--gl:rgba(161,196,232,.55)}.e3 .s{--gl:rgba(255,255,255,.95)}.e3 .w .s{--gl:rgba(255,255,255,.95)}.e3 .dark .p{--gl:rgba(149,154,123,.6)}.e3 .dark .s{--gl:rgba(255,255,255,.4)}
+@keyframes glint{to{transform:translateX(250%)}}
+/* 4. Arrow: the arrow leaves on the right and returns from the left */
+.arr{position:relative;width:18px;height:14px;overflow:hidden;flex:none}
+.arr svg{inset:0;width:18px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.arr svg+svg{transform:translateX(-22px)}
+.arr svg{transition:transform .4s var(--ease)}
+
+.b.go,.b:focus-visible{background:var(--fh)}
+.e1 .b.go,.e1 .b:focus-visible{background:var(--f)}
+.e1 .b.go::after,.e1 .b:focus-visible::after{clip-path:inset(0)}
+.b.go .str,.b:focus-visible .str{clip-path:inset(-6px 0 -6px 0)}
+.b.go .str path,.b:focus-visible .str path{animation:ring .95s linear}
+.e3 .b.go::after,.e3 .b:focus-visible::after{animation:glint .75s ease-out}
+.b.go .arr svg,.b:focus-visible .arr svg{transform:translateX(22px)}
+.b.go .arr svg+svg,.b:focus-visible .arr svg+svg{transform:none}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.g{padding:20px 14px;flex-direction:column;align-items:flex-start}.b{padding-inline:18px}}
+@media(prefers-reduced-motion:reduce){.b,.b::after,.b svg{transition:none!important}.b .str path,.e3 .b::after{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<h1>Four hover effects</h1>
+<p>Point at any button. The effect happens inside it, so the button itself never moves. On a phone, tap a button or use the Play link.</p>
+</header>
+<main id="m"></main>
+<script>
+{
+const G=[["#fff","w"],["#A1C4E8",""],["#959A7B",""],["#BF9094",""],["#2E4D48","dark"],["#16241F","dark"]];
+const E=[["e1","1. Color sweep","A new color wipes across from left to right, and the lettering changes with it. The quiet button turns into the bold one."],
+["e2","2. Violin string","A string is drawn under the words, then rings like it has just been plucked and settles into a straight line."],
+["e3","3. Glint","A band of light crosses the glass once as the button brightens."],
+["e4","4. Arrow","The arrow leaves on the right and comes back in from the left. It suits links that lead to another page."]];
+const A='<svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5"/></svg>';
+const X={e1:"",e2:'<svg class="str" viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4C15-1 25-1 40 4S65 9 80 4 105-1 120 4"/></svg>',e3:"",e4:`<span class="arr">${A}${A}</span>`};
+const b=(e,k,t)=>`<button type="button" class="b ${k}" data-t="${t}">${t}${X[e]}</button>`;
+m.innerHTML=E.map(([e,n,d])=>`<section class="${e}"><div class="wrap"><h2>${n}</h2><p>${d}</p><div class="grid">${G.map(([h,k])=>`<div class="g ${k}" style="background:${h}">${b(e,"p","Sponsor a chair")}${b(e,"s","Learn more")}</div>`).join("")}</div><button type="button" class="play">Play this effect</button></div></section>`).join("");
+const run=(l,ms)=>{l.forEach(x=>x.classList.add("go"));setTimeout(()=>l.forEach(x=>x.classList.remove("go")),ms)};
+m.querySelectorAll(".b").forEach(x=>{
+x.addEventListener("pointerenter",v=>v.pointerType=="mouse"&&x.classList.add("go"));
+x.addEventListener("pointerleave",v=>v.pointerType=="mouse"&&x.classList.remove("go"));
+x.addEventListener("click",v=>v.pointerType=="touch"&&run([x],1300))});
+m.querySelectorAll(".play").forEach(x=>x.addEventListener("click",()=>run(x.closest("section").querySelectorAll(".b"),1600)));
+}
+</script>
+</body>
+</html>
