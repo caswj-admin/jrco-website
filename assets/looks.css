@@ -120,3 +120,16 @@ main{background:#fff}
 
 /* Inaugural sponsors on river green, so the page keeps some weight now that Ways to sponsor is on white */
 [data-look=a]:not([data-ways=live]) main [aria-labelledby=s]{--g:var(--riv);--t:#fff;--h:#fff;--b:var(--sky);--bt:var(--cat)}
+
+/* ---------- Section breaks: soft brand colors, and a rule in the page's color above each column ---------- */
+[data-look=a] main{--soft:var(--sky-soft);--rule:var(--riv)}
+[data-look=a][data-page=season] main{--soft:var(--sage-soft);--rule:var(--sage)}
+[data-look=a][data-page=concert] main{--soft:var(--rose-soft);--rule:var(--rose)}
+[data-look=a] main [aria-labelledby=m]{--g:var(--soft)}
+[data-look=a] main dl.terms{margin-bottom:0}
+[data-look=a] main dl.terms>div,[data-look=a] main [aria-labelledby=w] .opps>div{border-top:3px solid var(--rule);padding-top:16px}
+.made li{font-weight:700}
+.made+p{margin-bottom:0}
+[data-look=a]:not([data-ways=live]) main [aria-labelledby=c]{--g:var(--sky-soft);padding-top:clamp(48px,7vw,96px)}
+[data-look=a]:not([data-ways=live]) main [aria-labelledby=w]{padding-top:clamp(48px,7vw,96px)}
+[data-look=a]:not([data-ways=live]) main [aria-labelledby=j]{--g:var(--rose-soft);padding-top:clamp(48px,7vw,96px)}

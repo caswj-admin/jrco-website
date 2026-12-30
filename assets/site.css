@@ -220,4 +220,8 @@ header.site{background:#fff}
 #programs .cols>.card:nth-child(1){background:var(--sky)}
 #programs .cols>.card:nth-child(2){background:var(--sage)}
 #programs .cols>.card:nth-child(3){background:var(--rose)}
-#support{padding-top:0}
+/* Soft versions of the brand colors separate sections, in place of grey */
+:root{--sky-soft:#D5E4F5;--rose-soft:#EBD9DB;--sage-soft:#D3D7C5}
+.fog,.card{background:var(--sky-soft)}
+.card.white{background:#fff}
+#support{background:var(--rose-soft)}
