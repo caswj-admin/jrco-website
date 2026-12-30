@@ -31,7 +31,7 @@ section{padding-block:56px 72px;border-top:3px solid var(--riv)}
 .ctx h4{font:500 2.2rem/1.1 var(--serif);margin:0 0 20px}
 
 /* ---- The system: one shape, two roles, and the ground decides light or dark ---- */
-.b{--ink:22,36,31;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:var(--r);font:700 17px/1.2 Calibri,Carlito,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .18s ease,box-shadow .18s ease}
+.b{--ink:22,36,31;position:relative;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:var(--r);font:700 17px/1.2 Calibri,Carlito,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .18s ease,box-shadow .18s ease}
 .p{background:rgb(var(--ink));color:#fff}
 .p:hover,.p.h{background:#33443E}.p:active,.p.a{background:#000}
 .dark .p{background:#fff;color:var(--cat)}
@@ -48,19 +48,27 @@ section{padding-block:56px 72px;border-top:3px solid var(--riv)}
 .o2 .w{--sh:rgba(161,196,232,.35);--sa:rgba(161,196,232,.6)}
 .o3 .w{--sl:rgba(46,77,72,.3);--sf:rgba(161,196,232,.28);--sh:rgba(161,196,232,.5);--sa:rgba(161,196,232,.75)}
 .o4{--r:4px}
-.o3 .s{backdrop-filter:blur(8px)}
+/* Violin string: drawn under the words, rings, then settles straight */
+.str{position:absolute;left:24px;bottom:6px;width:calc(100% - 48px);height:5px;overflow:visible;pointer-events:none;fill:none;stroke:currentColor;stroke-width:2;clip-path:inset(-6px 100% -6px 0);transition:clip-path .3s cubic-bezier(.2,.7,.2,1)}
+.str path{vector-effect:non-scaling-stroke;transform:scaleY(.02);transform-origin:50% 50%;transform-box:view-box}
+@keyframes ring{0%,18%{transform:scaleY(.02)}26%{transform:scaleY(1)}36%{transform:scaleY(-.85)}46%{transform:scaleY(.65)}56%{transform:scaleY(-.48)}66%{transform:scaleY(.32)}76%{transform:scaleY(-.2)}87%{transform:scaleY(.1)}100%{transform:scaleY(.02)}}
+.b:is(.h,.a,.f,.go,:focus-visible) .str{clip-path:inset(-6px 0 -6px 0)}
+.b:is(.go,:focus-visible) .str path{animation:ring .95s linear}
+@media(hover:hover){.b:hover .str{clip-path:inset(-6px 0 -6px 0)}.b:hover .str path{animation:ring .95s linear}}
+@media(prefers-reduced-motion:reduce){.b,.str{transition:none}.str path{animation:none!important}}
+.play{margin-top:20px;padding:10px 0;border:0;background:none;color:var(--riv);font:700 17px Calibri,Carlito,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 /* today */
 .t{display:inline-flex;align-items:center;font-weight:700;text-decoration:none;border-radius:3px;color:var(--cat)}
 .today{display:flex;flex-wrap:wrap;gap:0;margin-top:24px}
 .today>span{padding:22px;display:flex;align-items:center}
 @media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.states{grid-template-columns:1fr}}
-@media(max-width:600px){.g{padding:16px;min-height:170px}.b{padding-inline:16px}.ctx div.in{padding:22px}.ctx h4{font-size:1.7rem}}
+@media(max-width:600px){.g{padding:16px;min-height:170px}.b{padding-inline:16px}.str{left:16px;width:calc(100% - 32px)}.ctx div.in{padding:22px}.ctx h4{font-size:1.7rem}}
 </style>
 </head>
 <body>
 <header class="wrap">
 <h1>Four button systems</h1>
-<p>Each has one shape and two roles. The background decides whether the light or dark version is used, so no button is ever a color sitting on another color. Hover, press and tab to them: only the fill changes, and nothing moves.</p>
+<p>Each has one shape and two roles. The background decides whether the light or dark version is used, so no button is ever a color sitting on another color. Hover, press and tab to them: the fill changes and a violin string is drawn under the words, rings and settles. The button itself never moves. On a phone, tap a button or use the Play link.</p>
 <h3>What the site has now</h3>
 <div class="today" aria-hidden="true">
 <span style="background:#A1C4E8"><i class="t" style="font-style:normal;background:#16241F;color:#EAECED;padding:12px 24px">Primary</i></span>
@@ -79,13 +87,16 @@ const O=[["o1","1. Tinted glass","The secondary button is a see-through tint wit
 ["o2","2. Fine outline","The secondary button is clear with one consistent outline, and fills with a light tint on hover. Corners are square, matching the cards and photos on the site. This is the most traditional of the three."],
 ["o3","3. Frosted pill","The secondary button is frosted white glass with a hairline edge and fully rounded ends. It is the softest and most modern, and the furthest from the square cards."],
 ["o3 o4","4. Frosted glass","The same frosted white glass and hairline edge as option 3, with the barely rounded corners of option 1, so it sits comfortably beside the square cards."]];
-const b=(k,t,x="")=>`<button type="button" class="b ${k} ${x}">${t}</button>`;
-const st=[["","Normal"],["h","Hover"],["a","Pressed"],["f","Keyboard focus"]];
+const b=(k,t,x="")=>`<button type="button" class="b ${k} ${x}">${t}<svg class="str" viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4C15-1 25-1 40 4S65 9 80 4 105-1 120 4"/></svg></button>`;
+const st=[["","Normal"],["h","Hover"],["a","Pressed"],["f","Focus"]];
 document.getElementById("m").innerHTML=O.map(([c,n,d])=>`<section class="${c}"><div class="wrap"><h2>${n}</h2><p>${d}</p>
 <h3>On every background</h3><div class="grid">${G.map(([l,h,k])=>`<div class="g ${k}" style="background:${h};${k=="dark"?"color:#fff":""}"><span>${l}</span><div class="row">${b("p","Primary")}${b("s","Secondary")}</div></div>`).join("")}</div>
 <h3>States</h3><div class="states">${[["#fff","w"],["#A1C4E8",""],["#2E4D48","dark"]].map(([h,k])=>`<div class="${k}" style="background:${h};${k?"color:#fff":""}">${st.map(([x,l])=>b("p",l,x)+b("s",l,x)).join("")}</div>`).join("")}</div>
 <h3>In place</h3><div class="ctx"><div class="in"><h4>Support Jordan River Chamber Orchestra.</h4><div class="row">${b("p","Become an inaugural sponsor")}${b("s","Explore sponsorships")}</div></div></div>
-</div></section>`).join("");
+<button type="button" class="play">Play the hover on these buttons</button></div></section>`).join("");
+const run=l=>{l.forEach(x=>x.classList.add("go","h"));setTimeout(()=>l.forEach(x=>x.classList.remove("go","h")),1600)};
+document.querySelectorAll(".b").forEach(x=>x.addEventListener("click",v=>v.pointerType=="touch"&&run([x])));
+document.querySelectorAll(".play").forEach(x=>x.addEventListener("click",()=>run(x.closest("section").querySelectorAll(".b:not(.states .b)"))));
 }
 </script>
 </body>
